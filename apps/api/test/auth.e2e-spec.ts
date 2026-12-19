@@ -75,4 +75,22 @@ describe('auth & me (e2e)', () => {
     const nf = await http().get('/api/v1/users/nobody_here').expect(404);
     expect(nf.body.error.code).toBe('NOT_FOUND');
   });
+
+  it('dev-login is disabled unless ENABLE_DEV_LOGIN=true', async () => {
+    const prev = process.env.ENABLE_DEV_LOGIN;
+    try {
+      delete process.env.ENABLE_DEV_LOGIN;
+      await http().post('/api/v1/auth/dev-login').send({ handle: 'blocked' }).expect(404);
+      process.env.ENABLE_DEV_LOGIN = 'false';
+      await http().post('/api/v1/auth/dev-login').send({ handle: 'blocked' }).expect(404);
+    } finally {
+      process.env.ENABLE_DEV_LOGIN = prev;
+    }
+  });
+
+  it('logout works with only the refresh token (expired access token case)', async () => {
+    const { refreshToken } = await login(app, 'expired_user');
+    await http().post('/api/v1/auth/logout').send({ refreshToken }).expect(204);
+    await http().post('/api/v1/auth/refresh').send({ refreshToken }).expect(401);
+  });
 });

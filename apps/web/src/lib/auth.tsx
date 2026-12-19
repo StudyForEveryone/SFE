@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     const rt = getRefreshToken();
-    if (rt) await api.logout(rt).catch(() => undefined);
+    if (rt) await bareApi.logout(rt).catch(() => undefined);
     clearTokens();
     setMe(null);
     qc.removeQueries();

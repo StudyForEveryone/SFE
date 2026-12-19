@@ -1,11 +1,9 @@
-import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 import { DevLoginInput, RefreshInput } from '@sfe/shared';
 import { config } from '../config';
-import { CurrentUser, type AuthUser } from '../common/current-user.decorator';
 import { notFound } from '../common/errors';
 import { ZodPipe } from '../common/zod.pipe';
 import { AuthService } from './auth.service';
-import { JwtGuard } from './jwt.guard';
 import { DevAuthProvider } from './providers/dev.provider';
 import { TokenService } from './token.service';
 
@@ -19,7 +17,7 @@ export class AuthController {
 
   @Post('dev-login')
   devLogin(@Body(new ZodPipe(DevLoginInput)) body: DevLoginInput) {
-    if (config.isProduction) throw notFound();
+    if (!config.devLoginEnabled) throw notFound();
     return this.auth.loginWith(this.devProvider, body);
   }
 
@@ -28,10 +26,10 @@ export class AuthController {
     return this.tokens.rotate(body.refreshToken);
   }
 
+  /** refresh 토큰만으로 로그아웃 (access 토큰이 만료돼도 확실히 폐기되도록). */
   @Post('logout')
   @HttpCode(204)
-  @UseGuards(JwtGuard)
-  async logout(@CurrentUser() user: AuthUser, @Body(new ZodPipe(RefreshInput)) body: RefreshInput) {
-    await this.tokens.revoke(body.refreshToken, user.id);
+  async logout(@Body(new ZodPipe(RefreshInput)) body: RefreshInput) {
+    await this.tokens.revoke(body.refreshToken);
   }
 }

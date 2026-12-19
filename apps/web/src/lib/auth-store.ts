@@ -28,16 +28,22 @@ let inflight: Promise<boolean> | null = null;
 /** refresh 토큰으로 access 토큰을 새로 받는다. 동시 호출은 하나로 합친다. */
 export function refreshTokens(): Promise<boolean> {
   inflight ??= (async () => {
-    const rt = getRefreshToken();
-    if (!rt) return false;
-    try {
-      setTokens(await bareApi.refresh(rt));
-      return true;
-    } catch (e) {
-      // 다른 탭이 먼저 회전시켰다면 저장소의 토큰이 이미 바뀌어 있으니 지우지 않는다.
-      if (e instanceof ApiClientError && e.status === 401 && getRefreshToken() === rt) clearTokens();
-      return false;
+    // 다른 탭이 먼저 회전시켜 401이 나면, 저장소에 생긴 새 토큰으로 한 번 더 시도한다.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const rt = getRefreshToken();
+      if (!rt) return false;
+      try {
+        setTokens(await bareApi.refresh(rt));
+        return true;
+      } catch (e) {
+        if (!(e instanceof ApiClientError && e.status === 401)) return false;
+        if (getRefreshToken() === rt) {
+          clearTokens();
+          return false;
+        }
+      }
     }
+    return false;
   })().finally(() => {
     inflight = null;
   });
