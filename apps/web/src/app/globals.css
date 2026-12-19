@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #eef0ff;
+  --color-brand-500: #5b5bf0;
+  --color-brand-600: #4a48d9;
+  --color-line: #ececf1;
+  --color-surface: #f5f5f8;
+  --color-muted: #7b7d8c;
+  --color-ink: #16161d;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fafafc;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

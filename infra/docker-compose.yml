@@ -1,0 +1,26 @@
+name: sfe
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sfe
+      POSTGRES_PASSWORD: sfe
+      POSTGRES_DB: sfe
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    configs:
+      - source: init-test-db
+        target: /docker-entrypoint-initdb.d/01-test-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sfe -d sfe"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:
+configs:
+  init-test-db:
+    content: |
+      CREATE DATABASE sfe_test OWNER sfe;

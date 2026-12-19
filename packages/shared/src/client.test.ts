@@ -1,0 +1,70 @@
+import { describe, expect, it, vi } from 'vitest';
+import { ApiClientError, createApiClient } from './client.js';
+
+function jsonResponse(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  });
+}
+
+describe('createApiClient', () => {
+  it('sends bearer token and parses JSON', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(200, { id: 'u1', handle: 'abc', displayName: 'A', bio: null, role: 'USER' }),
+    );
+    const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => 'tok', fetch: fetchMock });
+    const me = await api.getMe();
+    expect(me.handle).toBe('abc');
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('http://x/api/v1/me');
+    expect(new Headers(init.headers).get('authorization')).toBe('Bearer tok');
+  });
+
+  it('retries once after 401 when onUnauthorized returns true', async () => {
+    let token = 'old';
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(401, { error: { code: 'UNAUTHORIZED', message: 'x' } }))
+      .mockResolvedValueOnce(jsonResponse(200, { items: [], nextCursor: null }));
+    const api = createApiClient({
+      baseUrl: 'http://x/api/v1',
+      getAccessToken: () => token,
+      onUnauthorized: async () => {
+        token = 'new';
+        return true;
+      },
+      fetch: fetchMock,
+    });
+    const page = await api.getFeed({});
+    expect(page.items).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(new Headers(fetchMock.mock.calls[1][1].headers).get('authorization')).toBe('Bearer new');
+  });
+
+  it('throws ApiClientError(401) when onUnauthorized returns false', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(jsonResponse(401, { error: { code: 'UNAUTHORIZED', message: 'nope' } }));
+    const api = createApiClient({
+      baseUrl: 'http://x/api/v1',
+      getAccessToken: () => 'tok',
+      onUnauthorized: async () => false,
+      fetch: fetchMock,
+    });
+    await expect(api.getMe()).rejects.toMatchObject({ status: 401, code: 'UNAUTHORIZED' });
+    await expect(api.getMe()).rejects.toBeInstanceOf(ApiClientError);
+  });
+
+  it('builds feed query string and handles 204', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(200, { items: [], nextCursor: null }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => null, fetch: fetchMock });
+    await api.getFeed({ category: 'ADMISSION', cursor: 'c1', limit: 10 });
+    expect(fetchMock.mock.calls[0][0]).toBe('http://x/api/v1/posts?category=ADMISSION&cursor=c1&limit=10');
+    await expect(api.unlike('p1')).resolves.toBeUndefined();
+    expect(fetchMock.mock.calls[1][1].method).toBe('DELETE');
+  });
+});
