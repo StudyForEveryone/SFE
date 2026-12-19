@@ -1,0 +1,18 @@
+import { z } from 'zod';
+import { HandleSchema, type Me } from './user';
+
+export const DevLoginInput = z.object({ handle: HandleSchema });
+export type DevLoginInput = z.infer<typeof DevLoginInput>;
+
+export const RefreshInput = z.object({ refreshToken: z.string().min(1) });
+export type RefreshInput = z.infer<typeof RefreshInput>;
+
+export interface TokenPair {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface AuthResult {
+  tokens: TokenPair;
+  user: Me;
+}
