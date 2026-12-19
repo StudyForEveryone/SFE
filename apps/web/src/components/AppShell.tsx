@@ -1,0 +1,43 @@
+'use client';
+
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { useAuth } from '@/lib/auth';
+import { Avatar } from './Avatar';
+import { BottomNav } from './BottomNav';
+import { PenIcon } from './icons';
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { me, ready } = useAuth();
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col border-line bg-white sm:border-x">
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-white/85 px-4 backdrop-blur">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-500">
+          SFE
+        </Link>
+        <span className="hidden text-xs text-muted sm:inline">누구나 무료로, 공부와 진로 정보</span>
+        <div className="ml-auto flex items-center gap-2">
+          <Link
+            href="/write"
+            className="hidden items-center gap-1 rounded-full bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-brand-600 sm:flex"
+          >
+            <PenIcon width={16} height={16} /> 글쓰기
+          </Link>
+          {!ready ? (
+            <span className="h-8 w-8" />
+          ) : me ? (
+            <Link href={`/u/${me.handle}`} aria-label="내 프로필">
+              <Avatar handle={me.handle} name={me.displayName} size={32} />
+            </Link>
+          ) : (
+            <Link href="/login" className="rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-surface">
+              로그인
+            </Link>
+          )}
+        </div>
+      </header>
+      <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+      <BottomNav />
+    </div>
+  );
+}
