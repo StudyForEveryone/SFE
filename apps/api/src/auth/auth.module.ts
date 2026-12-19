@@ -4,13 +4,26 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtGuard, OptionalJwtGuard } from './jwt.guard';
 import { DevAuthProvider } from './providers/dev.provider';
+import {
+  GOOGLE_ID_TOKEN_VERIFIER,
+  GoogleAuthLibraryVerifier,
+  GoogleAuthProvider,
+} from './providers/google.provider';
 import { TokenService } from './token.service';
 
 @Global()
 @Module({
   imports: [JwtModule.register({})],
   controllers: [AuthController],
-  providers: [AuthService, TokenService, JwtGuard, OptionalJwtGuard, DevAuthProvider],
+  providers: [
+    AuthService,
+    TokenService,
+    JwtGuard,
+    OptionalJwtGuard,
+    DevAuthProvider,
+    GoogleAuthProvider,
+    { provide: GOOGLE_ID_TOKEN_VERIFIER, useClass: GoogleAuthLibraryVerifier },
+  ],
   exports: [TokenService, JwtGuard, OptionalJwtGuard],
 })
 export class AuthModule {}

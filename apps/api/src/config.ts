@@ -18,6 +18,10 @@ export const config = {
   get devLoginEnabled() {
     return process.env.ENABLE_DEV_LOGIN === 'true' && process.env.NODE_ENV !== 'production';
   },
+  /** 구글 OAuth 웹 클라이언트 ID. 없으면 구글 로그인 비활성. */
+  get googleClientId() {
+    return process.env.GOOGLE_CLIENT_ID || undefined;
+  },
   accessTtlSeconds: 15 * 60,
   refreshTtlMs: 14 * 24 * 60 * 60 * 1000,
 };
