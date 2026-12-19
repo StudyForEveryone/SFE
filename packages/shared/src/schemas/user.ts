@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Role } from './common';
+import { Role } from './common.js';
 
 export const HandleSchema = z.string().regex(/^[a-zA-Z0-9_]{3,20}$/, '영문, 숫자, _ 3~20자');
 

@@ -1,9 +1,9 @@
-import type { AuthResult, TokenPair } from './schemas/auth';
-import type { CommentDto } from './schemas/comment';
-import type { CreateCommentInput } from './schemas/comment';
-import type { Page } from './schemas/common';
-import type { CreatePostInput, FeedQuery, PostDto } from './schemas/post';
-import type { Me, ProfileDto, UpdateMeInput } from './schemas/user';
+import type { AuthResult, TokenPair } from './schemas/auth.js';
+import type { CommentDto } from './schemas/comment.js';
+import type { CreateCommentInput } from './schemas/comment.js';
+import type { Page } from './schemas/common.js';
+import type { CreatePostInput, FeedQuery, PostDto } from './schemas/post.js';
+import type { Me, ProfileDto, UpdateMeInput } from './schemas/user.js';
 
 export class ApiClientError extends Error {
   constructor(

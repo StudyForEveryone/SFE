@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CreatePostInput } from './post';
+import { CreatePostInput } from './post.js';
 
 describe('CreatePostInput', () => {
   const base = { category: 'STUDY' as const };

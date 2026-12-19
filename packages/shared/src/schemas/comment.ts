@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { trimmedText } from './common';
-import type { AuthorDto } from './user';
+import { trimmedText } from './common.js';
+import type { AuthorDto } from './user.js';
 
 export const COMMENT_MAX = 300;
 

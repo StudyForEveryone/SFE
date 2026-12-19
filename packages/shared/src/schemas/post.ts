@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { Category, CursorQuery, trimmedText } from './common';
-import type { AuthorDto } from './user';
+import { Category, CursorQuery, trimmedText } from './common.js';
+import type { AuthorDto } from './user.js';
 
 export const POST_MAX = 500;
 

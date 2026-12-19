@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CreateCommentInput } from './comment';
+import { CreateCommentInput } from './comment.js';
 
 describe('CreateCommentInput', () => {
   it('accepts 300 chars and rejects 301', () => {

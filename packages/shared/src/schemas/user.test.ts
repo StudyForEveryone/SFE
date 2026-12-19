@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HandleSchema } from './user';
+import { HandleSchema } from './user.js';
 
 describe('HandleSchema', () => {
   it.each(['ab', 'a-b', 'a'.repeat(21), '한글이름'])('rejects %s', (h) => {

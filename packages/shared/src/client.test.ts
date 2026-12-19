@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiClientError, createApiClient } from './client';
+import { ApiClientError, createApiClient } from './client.js';
 
 function jsonResponse(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {

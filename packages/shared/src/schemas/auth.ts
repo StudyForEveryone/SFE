@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HandleSchema, type Me } from './user';
+import { HandleSchema, type Me } from './user.js';
 
 export const DevLoginInput = z.object({ handle: HandleSchema });
 export type DevLoginInput = z.infer<typeof DevLoginInput>;
