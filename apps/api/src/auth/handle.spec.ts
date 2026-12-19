@@ -1,4 +1,4 @@
-import { handleBase, withSuffix } from './handle';
+import { handleBase, isReservedHandle, withSuffix } from './handle';
 
 describe('handleBase', () => {
   it.each([
@@ -27,5 +27,20 @@ describe('withSuffix', () => {
   it('appends a number and keeps the 20-char limit', () => {
     expect(withSuffix('minji_kim', 2)).toBe('minji_kim2');
     expect(withSuffix('a'.repeat(20), 12)).toBe(`${'a'.repeat(18)}12`);
+  });
+});
+
+describe('reserved handles', () => {
+  it.each(['admin@x.com', 'sfe@x.com', 'Official@x.com', 'support@x.com', 'sfe_official@x.com', 'root@x.com'])(
+    '%s does not yield a reserved handle',
+    (email) => {
+      const h = handleBase(email);
+      expect(isReservedHandle(h)).toBe(false);
+      expect(h).toMatch(/^[a-zA-Z0-9_]{3,20}$/);
+    },
+  );
+  it('flags reserved names case-insensitively', () => {
+    expect(isReservedHandle('Admin')).toBe(true);
+    expect(isReservedHandle('minji_kim')).toBe(false);
   });
 });

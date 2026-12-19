@@ -9,6 +9,7 @@ describe('public server hardening (e2e)', () => {
 
   beforeAll(async () => {
     process.env.THROTTLE_WRITE_LIMIT = '3';
+    delete process.env.THROTTLE_LIMIT; // 기본 읽기 한도로 테스트
     app = await createTestApp();
   });
   beforeEach(() => resetDb(app));
@@ -63,5 +64,12 @@ describe('public server hardening (e2e)', () => {
       .send('{"handle":')
       .expect(400);
     expect(res.body.error.code).toBe('BAD_REQUEST');
+  });
+
+  it('default read limit tolerates SSR traffic from one server IP (150 reads/min)', async () => {
+    for (let i = 0; i < 150; i++) {
+      await http().get('/api/v1/health').set('X-Forwarded-For', '198.51.100.7');
+      await http().get('/api/v1/users/nobody_xyz').set('X-Forwarded-For', '198.51.100.7').expect(404);
+    }
   });
 });

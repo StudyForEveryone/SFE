@@ -23,7 +23,8 @@ export const config = {
     return process.env.GOOGLE_CLIENT_ID || undefined;
   },
   get throttleLimit() {
-    return Number(process.env.THROTTLE_LIMIT ?? 120);
+    // 읽기는 Vercel 서버 렌더링이 몇 개 IP로 몰아서 호출하므로 넉넉하게. 엄격한 제한은 쓰기에만.
+    return Number(process.env.THROTTLE_LIMIT ?? 1000);
   },
   get throttleWriteLimit() {
     return Number(process.env.THROTTLE_WRITE_LIMIT ?? 20);

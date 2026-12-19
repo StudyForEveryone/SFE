@@ -105,8 +105,14 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "google.subject"       = "assertion.sub"
     "attribute.repository" = "assertion.repository"
     "attribute.ref"        = "assertion.ref"
+    "attribute.workflow"   = "assertion.workflow_ref"
   }
-  attribute_condition = "assertion.repository == \"${var.github_repo}\" && assertion.ref == \"refs/heads/main\""
+  # 이 저장소의 main 브랜치에서, deploy.yml 워크플로로 실행될 때만 허용
+  attribute_condition = join(" && ", [
+    "assertion.repository == \"${var.github_repo}\"",
+    "assertion.ref == \"refs/heads/main\"",
+    "assertion.workflow_ref.startsWith(\"${var.github_repo}/.github/workflows/deploy.yml@\")",
+  ])
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
