@@ -1,0 +1,3 @@
+project_id       = "sfe-xxxxxx"
+cors_origin      = "https://sfe-xxxx.vercel.app"
+google_client_id = "1234567890-xxxx.apps.googleusercontent.com"

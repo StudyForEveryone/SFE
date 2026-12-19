@@ -10,3 +10,8 @@ coverage/
 .superpowers/
 next-env.d.ts
 *.tsbuildinfo
+
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate*
+infra/terraform/terraform.tfvars

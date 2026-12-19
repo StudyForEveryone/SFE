@@ -1,3 +1,4 @@
+import { WriteThrottle } from '../common/throttle';
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { CreatePostInput, FeedQuery } from '@sfe/shared';
 import { JwtGuard, OptionalJwtGuard } from '../auth/jwt.guard';
@@ -16,6 +17,7 @@ export class PostsController {
   }
 
   @Post()
+  @WriteThrottle()
   @UseGuards(JwtGuard)
   create(@CurrentUser() user: AuthUser, @Body(new ZodPipe(CreatePostInput)) body: CreatePostInput) {
     return this.posts.create(user.id, body);

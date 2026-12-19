@@ -18,6 +18,18 @@ export const config = {
   get devLoginEnabled() {
     return process.env.ENABLE_DEV_LOGIN === 'true' && process.env.NODE_ENV !== 'production';
   },
+  /** 구글 OAuth 웹 클라이언트 ID. 없으면 구글 로그인 비활성. */
+  get googleClientId() {
+    return process.env.GOOGLE_CLIENT_ID || undefined;
+  },
+  get throttleLimit() {
+    // 읽기는 Vercel 서버 렌더링이 몇 개 IP로 몰아서 호출하므로 넉넉하게. 엄격한 제한은 쓰기에만.
+    return Number(process.env.THROTTLE_LIMIT ?? 1000);
+  },
+  get throttleWriteLimit() {
+    return Number(process.env.THROTTLE_WRITE_LIMIT ?? 20);
+  },
+  throttleTtlMs: 60_000,
   accessTtlSeconds: 15 * 60,
   refreshTtlMs: 14 * 24 * 60 * 60 * 1000,
 };

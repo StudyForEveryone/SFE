@@ -1,4 +1,9 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { IpThrottlerGuard } from './common/throttle';
+import { config } from './config';
+import { HealthController } from './health.controller';
 import { AuthModule } from './auth/auth.module';
 import { CommentsModule } from './comments/comments.module';
 import { PostsModule } from './posts/posts.module';
@@ -7,6 +12,18 @@ import { ReactionsModule } from './reactions/reactions.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, UsersModule, PostsModule, CommentsModule, ReactionsModule],
+  imports: [
+    ThrottlerModule.forRootAsync({
+      useFactory: () => ({ throttlers: [{ name: 'default', ttl: config.throttleTtlMs, limit: config.throttleLimit }] }),
+    }),
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    PostsModule,
+    CommentsModule,
+    ReactionsModule,
+  ],
+  controllers: [HealthController],
+  providers: [{ provide: APP_GUARD, useClass: IpThrottlerGuard }],
 })
 export class AppModule {}

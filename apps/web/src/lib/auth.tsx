@@ -11,6 +11,7 @@ interface AuthContextValue {
   /** 저장된 로그인 복원 시도가 끝났는지 */
   ready: boolean;
   login: (handle: string) => Promise<void>;
+  loginWithGoogle: (idToken: string) => Promise<void>;
   logout: () => Promise<void>;
   updateMe: (input: UpdateMeInput) => Promise<void>;
 }
@@ -42,6 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMe(res.user);
   }, []);
 
+  const loginWithGoogle = useCallback(async (idToken: string) => {
+    const res = await bareApi.googleLogin(idToken);
+    setTokens(res.tokens);
+    setMe(res.user);
+  }, []);
+
   const logout = useCallback(async () => {
     const rt = getRefreshToken();
     if (rt) await bareApi.logout(rt).catch(() => undefined);
@@ -54,7 +61,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMe(await api.updateMe(input));
   }, []);
 
-  const value = useMemo(() => ({ me, ready, login, logout, updateMe }), [me, ready, login, logout, updateMe]);
+  const value = useMemo(
+    () => ({ me, ready, login, loginWithGoogle, logout, updateMe }),
+    [me, ready, login, loginWithGoogle, logout, updateMe],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

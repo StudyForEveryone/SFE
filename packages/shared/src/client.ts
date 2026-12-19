@@ -63,6 +63,7 @@ export function createApiClient(opts: ApiClientOptions) {
 
   return {
     devLogin: (handle: string) => request<AuthResult>('POST', '/auth/dev-login', { handle }),
+    googleLogin: (idToken: string) => request<AuthResult>('POST', '/auth/google', { idToken }),
     refresh: (refreshToken: string) => request<TokenPair>('POST', '/auth/refresh', { refreshToken }),
     logout: (refreshToken: string) => request<void>('POST', '/auth/logout', { refreshToken }),
     getMe: () => request<Me>('GET', '/me'),
