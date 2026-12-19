@@ -20,12 +20,16 @@ export function decodeCursor(cursor: string): CursorKey {
   }
 }
 
-/** (createdAt, id) 내림차순에서 커서 "다음"에 오는 행 조건. */
-export function afterCursor(cursor?: string) {
+/**
+ * (createdAt, idField) 정렬에서 커서 "다음"에 오는 행 조건.
+ * dir: desc=최신순, asc=오래된순. idField: 동률을 가르는 컬럼 (기본 id).
+ */
+export function afterCursor(cursor?: string, dir: 'asc' | 'desc' = 'desc', idField = 'id') {
   if (!cursor) return {};
   const c = decodeCursor(cursor);
+  const op = dir === 'desc' ? 'lt' : 'gt';
   return {
-    OR: [{ createdAt: { lt: c.createdAt } }, { createdAt: c.createdAt, id: { lt: c.id } }],
+    OR: [{ createdAt: { [op]: c.createdAt } }, { createdAt: c.createdAt, [idField]: { [op]: c.id } }],
   };
 }
 
