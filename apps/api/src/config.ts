@@ -22,6 +22,13 @@ export const config = {
   get googleClientId() {
     return process.env.GOOGLE_CLIENT_ID || undefined;
   },
+  get throttleLimit() {
+    return Number(process.env.THROTTLE_LIMIT ?? 120);
+  },
+  get throttleWriteLimit() {
+    return Number(process.env.THROTTLE_WRITE_LIMIT ?? 20);
+  },
+  throttleTtlMs: 60_000,
   accessTtlSeconds: 15 * 60,
   refreshTtlMs: 14 * 24 * 60 * 60 * 1000,
 };

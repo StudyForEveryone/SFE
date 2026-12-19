@@ -1,3 +1,4 @@
+import { WriteThrottle } from '../common/throttle';
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 import { DevLoginInput, GoogleLoginInput, RefreshInput } from '@sfe/shared';
 import { config } from '../config';
@@ -18,12 +19,14 @@ export class AuthController {
   ) {}
 
   @Post('dev-login')
+  @WriteThrottle()
   devLogin(@Body(new ZodPipe(DevLoginInput)) body: DevLoginInput) {
     if (!config.devLoginEnabled) throw notFound();
     return this.auth.loginWith(this.devProvider, body);
   }
 
   @Post('google')
+  @WriteThrottle()
   google(@Body(new ZodPipe(GoogleLoginInput)) body: GoogleLoginInput) {
     if (!config.googleClientId) throw notFound();
     return this.auth.loginWith(this.googleProvider, body);

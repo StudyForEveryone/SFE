@@ -1,3 +1,4 @@
+import { WriteThrottle } from '../common/throttle';
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { CreateCommentInput } from '@sfe/shared';
 import { JwtGuard } from '../auth/jwt.guard';
@@ -15,6 +16,7 @@ export class CommentsController {
   }
 
   @Post('posts/:postId/comments')
+  @WriteThrottle()
   @UseGuards(JwtGuard)
   create(
     @Param('postId') postId: string,
