@@ -15,3 +15,4 @@ next-env.d.ts
 infra/terraform/.terraform/
 infra/terraform/*.tfstate*
 infra/terraform/terraform.tfvars
+infra/terraform/neon.local
