@@ -39,10 +39,23 @@ export default function TermsPage() {
         <li>4번을 어긴 게시물은 운영진이 숨기거나 삭제할 수 있습니다.</li>
       </ul>
 
-      <h2>6. 이용 제한</h2>
+      <h2>6. 트렌드 영상</h2>
+      <ul>
+        <li>트렌드 탭의 영상은 YouTube API 서비스로 가져온 YouTube 콘텐츠이며, 영상의 권리는 각 제작자와 YouTube에 있습니다.</li>
+        <li>
+          트렌드 영상을 보는 것은{' '}
+          <a className="text-brand-500 underline" href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">
+            YouTube 서비스 약관
+          </a>
+          에 동의하는 것으로 봅니다.
+        </li>
+        <li>부적절한 영상은 운영진이 숨길 수 있습니다.</li>
+      </ul>
+
+      <h2>7. 이용 제한</h2>
       <p>이 약관을 어기면 경고, 글쓰기 제한, 회원 자격 정지 등의 조치를 할 수 있습니다.</p>
 
-      <h2>7. 탈퇴</h2>
+      <h2>8. 탈퇴</h2>
       <p>
         언제든지 탈퇴할 수 있습니다. 아래 연락처로 요청하면 지체 없이 처리하며, 개인정보는{' '}
         <Link href="/privacy" className="text-brand-500 underline">
@@ -51,16 +64,16 @@ export default function TermsPage() {
         에 따라 파기합니다.
       </p>
 
-      <h2>8. 책임의 한계</h2>
+      <h2>9. 책임의 한계</h2>
       <ul>
         <li>이용자들이 올린 글과 정보는 참고용이며, 서비스는 그 정확성을 보증하지 않습니다.</li>
         <li>천재지변, 클라우드 업체 장애 등 서비스가 통제할 수 없는 사유로 생긴 손해는 책임지지 않습니다.</li>
       </ul>
 
-      <h2>9. 준거법</h2>
+      <h2>10. 준거법</h2>
       <p>이 약관은 대한민국 법을 따릅니다.</p>
 
-      <h2>10. 문의</h2>
+      <h2>11. 문의</h2>
       <p>
         SFE 운영팀 · <Contact />
       </p>
