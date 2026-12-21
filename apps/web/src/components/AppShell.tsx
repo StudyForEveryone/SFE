@@ -15,7 +15,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-500">
           SFE
         </Link>
-        <span className="hidden text-xs text-muted sm:inline">누구나 무료로, 공부와 진로 정보</span>
+        <span className="hidden text-xs text-muted sm:inline">일상과 생각을 가볍게 나누는 곳</span>
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/write"

@@ -4,8 +4,8 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: { default: 'SFE — 누구나 무료로, 공부와 진로 정보', template: '%s · SFE' },
-  description: '돈이 없어도 누구나 공부와 진로 설계에 접근할 수 있는 무료 교육 정보 커뮤니티.',
+  title: { default: 'SFE — 일상과 생각을 가볍게 나누는 SNS', template: '%s · SFE' },
+  description: '짧은 글로 일상과 생각을 가볍게 나누는 SNS.',
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#5b5bf0' };
