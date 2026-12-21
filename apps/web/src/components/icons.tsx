@@ -38,3 +38,9 @@ export const UserIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M4 20.5c1.5-3.8 4.4-5.5 8-5.5s6.5 1.7 8 5.5" />
   </svg>
 );
+
+export const TrendIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p} aria-hidden>
+    <path d="M3.5 17 9 11.5l4 4 7.5-7.5M15 8h5.5v5.5" />
+  </svg>
+);
