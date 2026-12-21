@@ -26,6 +26,14 @@ export const config = {
   get youtubeApiKey() {
     return process.env.YOUTUBE_API_KEY || undefined;
   },
+  /** Cloud Scheduler OIDC 토큰의 audience (트렌드 수집 호출 검증). */
+  get cronAudience() {
+    return process.env.CRON_AUDIENCE || undefined;
+  },
+  /** 트렌드 수집을 호출할 수 있는 스케줄러 서비스 계정 이메일. */
+  get cronServiceAccount() {
+    return process.env.CRON_SERVICE_ACCOUNT || undefined;
+  },
   get throttleLimit() {
     // 읽기는 Vercel 서버 렌더링이 몇 개 IP로 몰아서 호출하므로 넉넉하게. 엄격한 제한은 쓰기에만.
     return Number(process.env.THROTTLE_LIMIT ?? 1000);
