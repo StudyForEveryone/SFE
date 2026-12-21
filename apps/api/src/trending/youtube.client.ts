@@ -63,7 +63,7 @@ export class YoutubeDataApiClient implements YoutubeClient {
   async memes(): Promise<YoutubeVideo[]> {
     const search = await this.get('search', {
       part: 'id',
-      q: '밈',
+      q: '밈|짤',
       type: 'video',
       videoDuration: 'short',
       regionCode: 'KR',
@@ -71,7 +71,7 @@ export class YoutubeDataApiClient implements YoutubeClient {
       safeSearch: 'strict',
       order: 'viewCount',
       publishedAfter: new Date(Date.now() - 7 * DAY_MS).toISOString(),
-      maxResults: '25',
+      maxResults: '50',
     });
     const ids: string[] = (search.items ?? []).map((i: { id?: { videoId?: string } }) => i.id?.videoId).filter(Boolean);
     if (ids.length === 0) return [];

@@ -10,3 +10,10 @@ export function isShowable(v: YoutubeVideo): boolean {
   if (allowed && !allowed.includes(REGION)) return false;
   return true;
 }
+
+const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/;
+
+/** 밈 탭은 한국 밈 위주: 제목이나 채널 이름에 한글이 있어야 한다. */
+export function isKorean(v: YoutubeVideo): boolean {
+  return HANGUL.test(v.title) || HANGUL.test(v.channelTitle);
+}

@@ -1,5 +1,5 @@
 import type { YoutubeVideo } from './youtube.client';
-import { isShowable } from './youtube-filter';
+import { isKorean, isShowable } from './youtube-filter';
 
 const video = (over: Partial<YoutubeVideo> = {}): YoutubeVideo => ({
   id: 'v1',
@@ -24,4 +24,13 @@ describe('isShowable', () => {
     expect(isShowable(video({ regionRestriction: { allowed: ['US'] } }))).toBe(false));
   it('keeps videos whose allow-list includes Korea', () =>
     expect(isShowable(video({ regionRestriction: { allowed: ['KR', 'US'] } }))).toBe(true));
+});
+
+describe('isKorean', () => {
+  it('keeps a Korean title', () => expect(isKorean(video({ title: '고양이 밈 모음' }))).toBe(true));
+  it('keeps a Korean channel with an English title', () =>
+    expect(isKorean(video({ title: 'funny cat', channelTitle: '냥채널' }))).toBe(true));
+  it('drops an English-only video', () => expect(isKorean(video({ title: '#goviral #meme', channelTitle: 'Viral' }))).toBe(false));
+  it('drops a Portuguese video', () =>
+    expect(isKorean(video({ title: 'compartilha com o seu amigo', channelTitle: 'Memes BR' }))).toBe(false));
 });

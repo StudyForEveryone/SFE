@@ -1,5 +1,6 @@
 import type { Page, PostDto } from '@sfe/shared';
 import { HomeFeed } from '@/components/HomeFeed';
+import { TrendingTeaser } from '@/components/TrendingTeaser';
 import { serverApi } from '@/lib/server-api';
 
 export default async function HomePage() {
@@ -11,5 +12,10 @@ export default async function HomePage() {
     initialPage = undefined;
   }
 
-  return <HomeFeed initialPage={initialPage} />;
+  return (
+    <>
+      <TrendingTeaser />
+      <HomeFeed initialPage={initialPage} />
+    </>
+  );
 }

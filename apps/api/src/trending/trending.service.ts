@@ -2,11 +2,12 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { PostDto, TrendingSource, TrendingVideoDto, TrendingVideosDto } from '@sfe/shared';
 import { postInclude, toPostDto, type PostRow } from '../posts/post.mapper';
 import { PrismaService } from '../prisma/prisma.service';
-import { isShowable } from './youtube-filter';
+import { isKorean, isShowable } from './youtube-filter';
 import { YOUTUBE_CLIENT, type YoutubeClient, type YoutubeVideo } from './youtube.client';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** 마지막 등장 후 이 기간이 지난 영상은 삭제 (YouTube API 약관 30일 한도 안쪽). */
+const MEME_LIMIT = 25;
 const RETAIN_MS = 7 * DAY_MS;
 const POSTS_WINDOW_MS = 7 * DAY_MS;
 const POSTS_LIMIT = 20;
@@ -25,7 +26,8 @@ export class TrendingService {
   /** 출처별로 따로 수집한다. 한 출처가 실패해도 그 출처의 이전 목록은 그대로 남는다. */
   async refresh(now = new Date()): Promise<RefreshResult> {
     const sources: [TrendingSource, () => Promise<YoutubeVideo[]>][] = [
-      ['MEME', () => this.youtube.memes()],
+      // 검색은 넓게(50개) 하고 한국 밈만 25개까지 남긴다.
+      ['MEME', async () => (await this.youtube.memes()).filter(isKorean).slice(0, MEME_LIMIT)],
       ['POPULAR', () => this.youtube.popular()],
     ];
     const result = {} as RefreshResult;
