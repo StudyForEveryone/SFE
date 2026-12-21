@@ -27,7 +27,10 @@ describe('TrendingVideoCard', () => {
     expect(container.querySelector('iframe')).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: '고양이 밈 모음 재생' }));
-    expect(container.querySelector('iframe')?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/abc123');
+    const iframe = container.querySelector('iframe');
+    // 한 번 누르면 바로 재생 (두 번 누르지 않게)
+    expect(iframe?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/abc123?autoplay=1');
+    expect(iframe?.getAttribute('allow')).toContain('autoplay');
   });
 
   it('shows the hide button only to admins', async () => {

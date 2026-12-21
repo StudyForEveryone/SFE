@@ -21,7 +21,7 @@ export function TrendingVideoCard({
   return (
     <article className={`border-b border-line px-4 py-4 ${video.hidden ? 'opacity-50' : ''}`}>
       {playing ? (
-        <YoutubeEmbed url={`https://youtu.be/${video.youtubeId}`} />
+        <YoutubeEmbed url={`https://youtu.be/${video.youtubeId}`} autoplay />
       ) : (
         <button
           type="button"

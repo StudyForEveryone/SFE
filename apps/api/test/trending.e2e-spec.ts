@@ -139,6 +139,13 @@ describe('trending (e2e)', () => {
     expect(ids(await http().get('/api/v1/trending/videos?source=MEME'))).toEqual(['m9']);
   });
 
+  it('answers 503 when every source fails, so the scheduler retries and records the failure', async () => {
+    yt.popular = new Error('quota exceeded');
+    yt.memes = new Error('quota exceeded');
+    const res = await refresh().expect(503);
+    expect(res.body.error.code).toBe('TRENDING_REFRESH_FAILED');
+  });
+
   it('shows only the latest refresh of each source', async () => {
     await refresh().expect(200);
     yt.popular = [vid('p2'), vid('p3')];

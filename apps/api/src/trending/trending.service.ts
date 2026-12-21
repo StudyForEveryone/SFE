@@ -52,7 +52,7 @@ export class TrendingService {
         );
         result[source] = 'ok';
       } catch (e) {
-        this.log.warn(`trending ${source} refresh failed: ${e instanceof Error ? e.message : String(e)}`);
+        this.log.error(`trending ${source} refresh failed: ${e instanceof Error ? e.message : String(e)}`);
         result[source] = 'failed';
       }
     }
