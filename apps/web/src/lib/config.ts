@@ -5,3 +5,5 @@ export const SERVER_API_URL = process.env.API_URL ?? API_URL;
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || undefined;
 /** 개발용 간편 로그인 폼 표시 여부 (API의 ENABLE_DEV_LOGIN과 짝). */
 export const DEV_LOGIN_ENABLED = process.env.NEXT_PUBLIC_ENABLE_DEV_LOGIN === 'true';
+/** 개인정보·약관 문의 이메일 (Vercel 환경 변수로 설정, 저장소에는 넣지 않음). */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined;

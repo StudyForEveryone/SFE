@@ -36,7 +36,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
       </header>
-      <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+      <main className="flex-1">{children}</main>
+      <footer className="flex justify-center gap-3 border-t border-line px-4 pt-4 pb-20 text-xs text-muted sm:pb-4">
+        <Link href="/terms" className="hover:underline">
+          이용약관
+        </Link>
+        <Link href="/privacy" className="font-semibold hover:underline">
+          개인정보처리방침
+        </Link>
+      </footer>
       <BottomNav />
     </div>
   );
