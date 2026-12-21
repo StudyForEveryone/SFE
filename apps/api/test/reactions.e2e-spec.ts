@@ -9,7 +9,7 @@ describe('likes, bookmarks, profile posts (e2e)', () => {
   let user: Awaited<ReturnType<typeof login>>;
 
   const newPost = async (token: string, body = 'p') =>
-    (await http().post('/api/v1/posts').set(auth(token)).send({ category: 'STUDY', body })).body.id as string;
+    (await http().post('/api/v1/posts').set(auth(token)).send({ body })).body.id as string;
 
   beforeAll(async () => {
     app = await createTestApp();

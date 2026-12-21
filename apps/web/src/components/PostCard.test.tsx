@@ -6,7 +6,6 @@ import { PostCard } from './PostCard';
 
 const post = (over: Partial<PostDto> = {}): PostDto => ({
   id: 'p1',
-  category: 'STUDY',
   body: '6모 국어 3등급→1등급,\n바꾼 건 딱 하나',
   youtubeUrl: null,
   author: { handle: 'goh3', displayName: '고3생존기', role: 'USER' },
@@ -21,13 +20,13 @@ const post = (over: Partial<PostDto> = {}): PostDto => ({
 const noop = () => {};
 
 describe('PostCard', () => {
-  it('renders body, author, counts and category', () => {
+  it('renders body, author and counts, with no category label', () => {
     render(<PostCard post={post()} authed={false} onRequireLogin={noop} onToggleLike={noop} onToggleBookmark={noop} />);
     expect(screen.getByText(/바꾼 건 딱 하나/)).toBeInTheDocument();
     expect(screen.getByText('고3생존기')).toBeInTheDocument();
     expect(screen.getByText('128')).toBeInTheDocument();
     expect(screen.getByText('24')).toBeInTheDocument();
-    expect(screen.getByText('공부법')).toBeInTheDocument();
+    expect(screen.queryByText('공부법')).not.toBeInTheDocument();
   });
 
   it('shows the 운영진 badge only for ADMIN authors', () => {

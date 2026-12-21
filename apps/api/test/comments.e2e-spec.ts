@@ -15,7 +15,7 @@ describe('comments (e2e)', () => {
   beforeEach(async () => {
     await resetDb(app);
     owner = await login(app, 'owner');
-    postId = (await http().post('/api/v1/posts').set(auth(owner.token)).send({ category: 'STUDY', body: 'p' })).body.id;
+    postId = (await http().post('/api/v1/posts').set(auth(owner.token)).send({ body: 'p' })).body.id;
   });
   afterAll(() => app.close());
 

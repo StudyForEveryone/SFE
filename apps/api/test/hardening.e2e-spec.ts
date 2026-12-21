@@ -37,7 +37,7 @@ describe('public server hardening (e2e)', () => {
         .post('/api/v1/posts')
         .set('Authorization', `Bearer ${token}`)
         .set('X-Forwarded-For', ip)
-        .send({ category: 'STUDY', body: 'x' });
+        .send({ body: 'x' });
     for (let i = 0; i < 3; i++) await post('203.0.113.1').expect(201);
     const blocked = await post('203.0.113.1').expect(429);
     expect(blocked.body.error.code).toBe('TOO_MANY_REQUESTS');

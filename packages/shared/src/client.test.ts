@@ -62,8 +62,8 @@ describe('createApiClient', () => {
       .mockResolvedValueOnce(jsonResponse(200, { items: [], nextCursor: null }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }));
     const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => null, fetch: fetchMock });
-    await api.getFeed({ category: 'ADMISSION', cursor: 'c1', limit: 10 });
-    expect(fetchMock.mock.calls[0][0]).toBe('http://x/api/v1/posts?category=ADMISSION&cursor=c1&limit=10');
+    await api.getFeed({ cursor: 'c1', limit: 10 });
+    expect(fetchMock.mock.calls[0][0]).toBe('http://x/api/v1/posts?cursor=c1&limit=10');
     await expect(api.unlike('p1')).resolves.toBeUndefined();
     expect(fetchMock.mock.calls[1][1].method).toBe('DELETE');
   });

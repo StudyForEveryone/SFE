@@ -42,7 +42,6 @@ async function main() {
     await prisma.post.create({
       data: {
         authorId: userId.get(p.author)!,
-        category: p.category,
         body: p.body,
         youtubeUrl: p.youtubeUrl ?? null,
         createdAt,

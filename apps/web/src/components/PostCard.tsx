@@ -1,4 +1,4 @@
-import { CATEGORY_LABEL, type PostDto } from '@sfe/shared';
+import type { PostDto } from '@sfe/shared';
 import Link from 'next/link';
 import { formatRelative } from '@/lib/format';
 import { Avatar } from './Avatar';
@@ -45,9 +45,6 @@ export function PostCard({
             <time dateTime={post.createdAt} suppressHydrationWarning>
               {formatRelative(post.createdAt)}
             </time>
-          </span>
-          <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs text-muted">
-            {CATEGORY_LABEL[post.category]}
           </span>
         </header>
 
