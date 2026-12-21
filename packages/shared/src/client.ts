@@ -3,6 +3,7 @@ import type { CommentDto } from './schemas/comment.js';
 import type { CreateCommentInput } from './schemas/comment.js';
 import type { Page } from './schemas/common.js';
 import type { CreatePostInput, FeedQuery, PostDto } from './schemas/post.js';
+import type { TrendingSource, TrendingVideosDto } from './schemas/trending.js';
 import type { Me, ProfileDto, UpdateMeInput } from './schemas/user.js';
 
 export class ApiClientError extends Error {
@@ -86,6 +87,11 @@ export function createApiClient(opts: ApiClientOptions) {
     getProfile: (handle: string) => request<ProfileDto>('GET', `/users/${enc(handle)}`),
     getUserPosts: (handle: string, cursor?: string) =>
       request<Page<PostDto>>('GET', `/users/${enc(handle)}/posts${qs({ cursor })}`),
+    getTrendingVideos: (source?: TrendingSource) =>
+      request<TrendingVideosDto>('GET', `/trending/videos${qs({ source })}`),
+    getTrendingPosts: () => request<PostDto[]>('GET', '/trending/posts'),
+    hideTrendingVideo: (youtubeId: string) => request<void>('PUT', `/trending/videos/${enc(youtubeId)}/hidden`),
+    unhideTrendingVideo: (youtubeId: string) => request<void>('DELETE', `/trending/videos/${enc(youtubeId)}/hidden`),
   };
 }
 

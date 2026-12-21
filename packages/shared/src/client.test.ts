@@ -67,4 +67,25 @@ describe('createApiClient', () => {
     await expect(api.unlike('p1')).resolves.toBeUndefined();
     expect(fetchMock.mock.calls[1][1].method).toBe('DELETE');
   });
+
+  it('calls the trending endpoints', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(200, { source: 'POPULAR', refreshedAt: null, items: [] }))
+      .mockResolvedValueOnce(jsonResponse(200, []))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => 't', fetch: fetchMock });
+    await api.getTrendingVideos('POPULAR');
+    await api.getTrendingPosts();
+    await api.hideTrendingVideo('a b');
+    await api.unhideTrendingVideo('a b');
+    const calls = fetchMock.mock.calls.map(([url, init]) => `${init.method} ${url}`);
+    expect(calls).toEqual([
+      'GET http://x/api/v1/trending/videos?source=POPULAR',
+      'GET http://x/api/v1/trending/posts',
+      'PUT http://x/api/v1/trending/videos/a%20b/hidden',
+      'DELETE http://x/api/v1/trending/videos/a%20b/hidden',
+    ]);
+  });
 });
