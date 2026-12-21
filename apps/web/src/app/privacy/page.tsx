@@ -78,6 +78,20 @@ export default function PrivacyPage() {
         <li>국외 이전을 원하지 않으면 회원가입을 하지 않을 수 있으나, 이 경우 로그인이 필요한 기능은 쓸 수 없습니다.</li>
       </ul>
 
+      <p className="mt-4">
+        <b>외부 서비스: YouTube</b>
+      </p>
+      <ul>
+        <li>트렌드 탭은 YouTube API 서비스를 이용해 공개된 인기 영상 정보(제목, 채널명, 조회수, 썸네일 주소)를 가져옵니다. 이 과정에서 이용자의 개인정보는 YouTube에 보내지 않습니다.</li>
+        <li>
+          서비스 안에서 영상을 재생하면 YouTube(Google)가 재생 정보와 기기 정보를 직접 처리할 수 있으며, 이는{' '}
+          <a className="text-brand-500 underline" href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+            Google 개인정보처리방침
+          </a>
+          을 따릅니다.
+        </li>
+      </ul>
+
       <h2>6. 만 14세 미만 아동</h2>
       <p>만 14세 미만은 회원가입을 할 수 없습니다. 만 14세 미만의 가입 사실을 알게 되면 해당 정보를 지체 없이 파기합니다.</p>
 

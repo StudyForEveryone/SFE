@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
-import { BookmarkIcon, HomeIcon, PenIcon, UserIcon } from './icons';
+import { BookmarkIcon, HomeIcon, PenIcon, TrendIcon, UserIcon } from './icons';
 
 export function BottomNav() {
   const pathname = usePathname();
   const { me } = useAuth();
   const items = [
     { href: '/', label: '홈', Icon: HomeIcon },
+    { href: '/trending', label: '트렌드', Icon: TrendIcon },
     { href: '/write', label: '글쓰기', Icon: PenIcon },
     { href: '/me/bookmarks', label: '저장', Icon: BookmarkIcon },
     { href: me ? `/u/${me.handle}` : '/login', label: me ? '프로필' : '로그인', Icon: UserIcon },

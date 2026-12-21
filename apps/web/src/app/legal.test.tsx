@@ -33,6 +33,26 @@ describe('terms of service', () => {
   });
 });
 
+describe('YouTube API notices', () => {
+  it('privacy policy discloses YouTube API Services and links the Google privacy policy', () => {
+    render(<PrivacyPage />);
+    expect(screen.getAllByText(/YouTube API 서비스/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /Google 개인정보처리방침/ })).toHaveAttribute(
+      'href',
+      'https://policies.google.com/privacy',
+    );
+  });
+
+  it('terms say trending videos are YouTube content under the YouTube terms', () => {
+    render(<TermsPage />);
+    expect(screen.getByRole('heading', { name: /트렌드 영상/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /YouTube 서비스 약관/ })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/t/terms',
+    );
+  });
+});
+
 describe('login page legal notice', () => {
   it('links to the terms and the privacy policy', () => {
     render(<LoginForm googleClientId="cid.apps.googleusercontent.com" devLoginEnabled={false} />);

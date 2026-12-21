@@ -7,8 +7,12 @@ locals {
     "iamcredentials.googleapis.com",
     "sts.googleapis.com",
     "cloudresourcemanager.googleapis.com",
+    "cloudscheduler.googleapis.com",
+    "youtube.googleapis.com",
   ]
-  secrets = ["database-url", "jwt-secret"]
+  secrets = ["database-url", "jwt-secret", "youtube-api-key"]
+  # 스케줄러 OIDC 토큰의 audience. 서비스 URL을 쓰면 Cloud Run ↔ 스케줄러가 서로를 참조하게 되어 고정 문자열을 쓴다.
+  cron_audience = "sfe-trending-refresh"
 }
 
 resource "google_project_service" "enabled" {
@@ -176,6 +180,23 @@ resource "google_cloud_run_v2_service" "api" {
         }
       }
       env {
+        name  = "CRON_AUDIENCE"
+        value = local.cron_audience
+      }
+      env {
+        name  = "CRON_SERVICE_ACCOUNT"
+        value = google_service_account.scheduler.email
+      }
+      env {
+        name = "YOUTUBE_API_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.s["youtube-api-key"].secret_id
+            version = "latest"
+          }
+        }
+      }
+      env {
         name = "JWT_SECRET"
         value_source {
           secret_key_ref {
@@ -204,4 +225,32 @@ resource "google_cloud_run_v2_service_iam_member" "public" {
   location = google_cloud_run_v2_service.api.location
   role     = "roles/run.invoker"
   member   = "allUsers"
+}
+
+# ── 트렌드 수집: 3시간마다 스케줄러가 OIDC 토큰으로 API를 호출 ─────────
+resource "google_service_account" "scheduler" {
+  account_id   = "sfe-scheduler"
+  display_name = "SFE Cloud Scheduler (trending refresh)"
+}
+
+resource "google_cloud_scheduler_job" "trending_refresh" {
+  name      = "sfe-trending-refresh"
+  region    = var.region
+  schedule  = "0 */3 * * *"
+  time_zone = "Asia/Seoul"
+
+  retry_config {
+    retry_count = 1
+  }
+
+  http_target {
+    http_method = "POST"
+    uri         = "${google_cloud_run_v2_service.api.uri}/api/v1/trending/refresh"
+    oidc_token {
+      service_account_email = google_service_account.scheduler.email
+      audience              = local.cron_audience
+    }
+  }
+
+  depends_on = [google_project_service.enabled]
 }

@@ -39,3 +39,16 @@ export function youtubeId(url: string): string | null {
   }
   return id && YT_ID.test(id) ? id : null;
 }
+
+const trim1 = (x: number) => String(Math.floor(x * 10) / 10);
+
+/** 조회수 표기: 999, 1,234, 1.2만, 12만, 150만, 2.3억 */
+export function formatCount(n: number): string {
+  if (n < 10_000) return n.toLocaleString('en-US');
+  if (n < 100_000_000) {
+    const man = n / 10_000;
+    return `${man < 10 ? trim1(man) : Math.floor(man)}만`;
+  }
+  const eok = n / 100_000_000;
+  return `${eok < 10 ? trim1(eok) : Math.floor(eok)}억`;
+}

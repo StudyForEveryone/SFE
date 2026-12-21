@@ -1,0 +1,75 @@
+'use client';
+
+import type { TrendingVideoDto } from '@sfe/shared';
+import { useState } from 'react';
+import { formatCount, formatRelative } from '@/lib/format';
+import { YoutubeEmbed } from './YoutubeEmbed';
+
+export function TrendingVideoCard({
+  video,
+  isAdmin,
+  onHide,
+  onUnhide,
+}: {
+  video: TrendingVideoDto;
+  isAdmin: boolean;
+  onHide: (youtubeId: string) => void;
+  onUnhide: (youtubeId: string) => void;
+}) {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <article className={`border-b border-line px-4 py-4 ${video.hidden ? 'opacity-50' : ''}`}>
+      {playing ? (
+        <YoutubeEmbed url={`https://youtu.be/${video.youtubeId}`} autoplay />
+      ) : (
+        <button
+          type="button"
+          aria-label={`${video.title} 재생`}
+          onClick={() => setPlaying(true)}
+          className="group relative mt-3 block aspect-video w-full overflow-hidden rounded-2xl border border-line bg-black"
+        >
+          {/* 유튜브가 제공하는 썸네일 주소를 그대로 쓴다 (저장·재가공하지 않음). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={video.thumbnailUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-black/60 text-2xl text-white transition group-hover:bg-brand-500">
+            ▶
+          </span>
+        </button>
+      )}
+      <div className="mt-2 flex items-start gap-2">
+        <span className="mt-0.5 w-6 shrink-0 text-center text-sm font-bold text-brand-500">{video.rank}</span>
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{video.title}</h3>
+          <p className="mt-0.5 text-xs text-muted">
+            <span>{video.channelTitle}</span> · 조회수 {formatCount(video.viewCount)}회 ·{' '}
+            <time dateTime={video.publishedAt} suppressHydrationWarning>
+              {formatRelative(video.publishedAt)}
+            </time>
+          </p>
+        </div>
+        {isAdmin &&
+          (video.hidden ? (
+            <div className="flex shrink-0 items-center gap-1">
+              <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted">숨김</span>
+              <button
+                type="button"
+                onClick={() => onUnhide(video.youtubeId)}
+                className="rounded-full border border-line px-2.5 py-1 text-xs hover:bg-surface"
+              >
+                숨김 해제
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onHide(video.youtubeId)}
+              className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-50"
+            >
+              숨기기
+            </button>
+          ))}
+      </div>
+    </article>
+  );
+}

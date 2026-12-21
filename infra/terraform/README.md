@@ -42,6 +42,31 @@ terraform output
 `production` 환경은 Settings → Environments에서 만들고, **Deployment branches를 `main`만** 허용한다.
 `GCP_PROJECT_ID`가 비어 있으면 배포 단계는 건너뛴다.
 
+## 트렌드 수집 켜기 (이 순서 그대로)
+
+API 서버는 연결된 비밀값에 값이 하나도 없으면 새 버전이 뜨지 않아 **API 전체가 멈춘다.** 그래서 키 값을 먼저 넣는다.
+
+1. 콘솔 → API 및 서비스 → 라이브러리 → **YouTube Data API v3** 사용 설정 → 사용자 인증 정보 → **API 키 만들기** → 키 제한: API 제한 = YouTube Data API v3
+2. 비밀값 그릇만 먼저:
+   ```bash
+   terraform apply -target=google_secret_manager_secret.s
+   ```
+3. 키 값 넣기 (화면·히스토리에 남지 않게 파일에서):
+   ```bash
+   gcloud secrets versions add youtube-api-key --project "$PROJECT" --data-file=<키를 담은 파일>
+   ```
+4. 나머지 전부 (스케줄러, API 서버 환경 변수):
+   ```bash
+   terraform apply
+   ```
+5. 코드 병합 → 자동 배포
+6. 바로 한 번 수집:
+   ```bash
+   gcloud scheduler jobs run sfe-trending-refresh --location asia-southeast1 --project "$PROJECT"
+   ```
+
+YouTube 무료 할당량: 하루 10,000 unit 중 약 816 unit 사용 (3시간마다 인기 1 + 밈 검색 100 + 상세 1).
+
 ## 비용 안전장치 (콘솔에서)
 
 결제 → 예산 및 알림 → 예산 만들기: 금액 $1, 알림 50/90/100%.

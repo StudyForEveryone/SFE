@@ -103,3 +103,31 @@ model RefreshToken {
 
   user User @relation(fields: [userId], references: [id])
 }
+
+enum TrendingSource {
+  MEME
+  POPULAR
+}
+
+/// YouTube에서 수집한 트렌드 영상. 화면에는 출처별 가장 최근 수집분(lastSeenAt 최댓값)만 보인다.
+/// 마지막 등장 후 7일이 지나면 삭제한다 (YouTube API 약관의 보관 한도 안쪽).
+model TrendingVideo {
+  source       TrendingSource
+  youtubeId    String
+  title        String
+  channelTitle String
+  thumbnailUrl String
+  viewCount    BigInt
+  publishedAt  DateTime
+  rank         Int
+  lastSeenAt   DateTime
+
+  @@id([source, youtubeId])
+  @@index([source, lastSeenAt])
+}
+
+/// 운영진이 숨긴 영상 (출처와 무관, 다시 수집돼도 숨김 유지).
+model HiddenTrendingVideo {
+  youtubeId String   @id
+  hiddenAt  DateTime @default(now())
+}

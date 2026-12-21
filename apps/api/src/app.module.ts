@@ -9,6 +9,7 @@ import { CommentsModule } from './comments/comments.module';
 import { PostsModule } from './posts/posts.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ReactionsModule } from './reactions/reactions.module';
+import { TrendingModule } from './trending/trending.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -22,6 +23,7 @@ import { UsersModule } from './users/users.module';
     PostsModule,
     CommentsModule,
     ReactionsModule,
+    TrendingModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: IpThrottlerGuard }],
