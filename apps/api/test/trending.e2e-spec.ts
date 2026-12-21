@@ -8,7 +8,7 @@ import { createTestApp, login, resetDb } from './helpers';
 
 const vid = (id: string, over: Partial<YoutubeVideo> = {}): YoutubeVideo => ({
   id,
-  title: `title ${id}`,
+  title: `영상 ${id}`,
   channelTitle: 'ch',
   thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
   viewCount: 1000,
@@ -102,7 +102,7 @@ describe('trending (e2e)', () => {
     expect(popular.body.source).toBe('POPULAR');
     expect(popular.body.refreshedAt).toEqual(expect.any(String));
     expect(ids(popular)).toEqual(['p1', 'p2']);
-    expect(popular.body.items[1]).toMatchObject({ rank: 2, viewCount: 3_000_000_000, hidden: false, title: 'title p2' });
+    expect(popular.body.items[1]).toMatchObject({ rank: 2, viewCount: 3_000_000_000, hidden: false, title: '영상 p2' });
 
     const memes = await http().get('/api/v1/trending/videos').expect(200);
     expect(memes.body.source).toBe('MEME');
@@ -144,6 +144,14 @@ describe('trending (e2e)', () => {
     yt.memes = new Error('quota exceeded');
     const res = await refresh().expect(503);
     expect(res.body.error.code).toBe('TRENDING_REFRESH_FAILED');
+  });
+
+  it('keeps only Korean memes, but any popular video', async () => {
+    yt.memes = [vid('m1'), vid('en', { title: '#goviral #meme' }), vid('ch', { title: 'funny', channelTitle: '웃음채널' })];
+    yt.popular = [vid('p1', { title: 'MV teaser' })];
+    await refresh().expect(200);
+    expect(ids(await http().get('/api/v1/trending/videos?source=MEME'))).toEqual(['m1', 'ch']);
+    expect(ids(await http().get('/api/v1/trending/videos?source=POPULAR'))).toEqual(['p1']);
   });
 
   it('shows only the latest refresh of each source', async () => {

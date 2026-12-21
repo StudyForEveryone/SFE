@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useAuth } from '@/lib/auth';
 import { Avatar } from './Avatar';
@@ -9,13 +10,32 @@ import { PenIcon } from './icons';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { me, ready } = useAuth();
+  const pathname = usePathname();
+  const tab = (href: string, label: string) => {
+    const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
+    return (
+      <Link
+        href={href}
+        aria-current={active ? 'page' : undefined}
+        className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${
+          active ? 'bg-brand-50 text-brand-600' : 'text-muted hover:bg-surface'
+        }`}
+      >
+        {label}
+      </Link>
+    );
+  };
   return (
     <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col border-line bg-white sm:border-x">
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-white/85 px-4 backdrop-blur">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-500">
           SFE
         </Link>
-        <span className="hidden text-xs text-muted sm:inline">일상과 생각을 가볍게 나누는 곳</span>
+        {/* 넓은 화면에서는 하단 메뉴가 숨겨지므로 위쪽에 메뉴를 둔다. */}
+        <nav aria-label="주요 메뉴" className="hidden items-center gap-1 sm:flex">
+          {tab('/', '홈')}
+          {tab('/trending', '트렌드')}
+        </nav>
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/write"
