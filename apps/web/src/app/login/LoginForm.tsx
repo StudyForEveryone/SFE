@@ -1,6 +1,7 @@
 'use client';
 
 import { HandleSchema } from '@sfe/shared';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { GoogleButton } from '@/components/GoogleButton';
@@ -53,6 +54,17 @@ export function LoginForm({
           <>
             <GoogleButton clientId={googleClientId} onCredential={(t) => void run(() => loginWithGoogle(t))} />
             <p className="text-center text-xs text-muted">이메일은 저장하지 않아요. 아이디와 이름은 나중에 바꿀 수 있어요.</p>
+            <p className="text-center text-xs text-muted">
+              로그인하면{' '}
+              <Link href="/terms" className="underline">
+                이용약관
+              </Link>
+              과{' '}
+              <Link href="/privacy" className="underline">
+                개인정보처리방침
+              </Link>
+              에 동의하게 돼요. 만 14세 이상만 가입할 수 있어요.
+            </p>
           </>
         ) : (
           !devLoginEnabled && <p className="text-sm text-muted">로그인을 준비하고 있어요. 조금만 기다려 주세요!</p>
