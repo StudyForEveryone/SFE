@@ -1,13 +1,13 @@
 import { config as loadEnv } from 'dotenv';
 import { PrismaClient } from '@prisma/client';
-import { SEED_POSTS, SEED_USERS } from './seed-data';
+import { LEGACY_SEED_HANDLES, SEED_POSTS, SEED_USERS } from './seed-data';
 
 loadEnv({ quiet: true });
 const prisma = new PrismaClient();
 const HOUR = 60 * 60 * 1000;
 
 async function main() {
-  const handles = SEED_USERS.map((u) => u.handle);
+  const handles = [...SEED_USERS.map((u) => u.handle), ...LEGACY_SEED_HANDLES];
 
   // 재실행 가능: 기존 시드 계정의 데이터를 지우고 다시 만든다.
   const existing = await prisma.user.findMany({ where: { handle: { in: handles } }, select: { id: true } });
