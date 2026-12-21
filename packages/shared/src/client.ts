@@ -69,7 +69,7 @@ export function createApiClient(opts: ApiClientOptions) {
     getMe: () => request<Me>('GET', '/me'),
     updateMe: (input: UpdateMeInput) => request<Me>('PATCH', '/me', input),
     getFeed: (q: FeedQuery) =>
-      request<Page<PostDto>>('GET', `/posts${qs({ category: q.category, cursor: q.cursor, limit: q.limit as number | undefined })}`),
+      request<Page<PostDto>>('GET', `/posts${qs({ cursor: q.cursor, limit: q.limit as number | undefined })}`),
     createPost: (input: CreatePostInput) => request<PostDto>('POST', '/posts', input),
     getPost: (id: string) => request<PostDto>('GET', `/posts/${enc(id)}`),
     deletePost: (id: string) => request<void>('DELETE', `/posts/${enc(id)}`),

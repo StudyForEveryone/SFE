@@ -29,7 +29,7 @@ export class PostsService {
   }
 
   findFeed(query: ParsedFeedQuery, viewerId?: string) {
-    return this.findPage(query.category ? { category: query.category } : {}, query, viewerId);
+    return this.findPage({}, query, viewerId);
   }
 
   findByAuthor(authorId: string, query: { cursor?: string; limit: number }, viewerId?: string) {
@@ -38,7 +38,7 @@ export class PostsService {
 
   async create(authorId: string, input: CreatePostInput): Promise<PostDto> {
     const post = (await this.prisma.post.create({
-      data: { authorId, category: input.category, body: input.body, youtubeUrl: input.youtubeUrl ?? null },
+      data: { authorId, body: input.body, youtubeUrl: input.youtubeUrl ?? null },
       include: postInclude(authorId),
     })) as PostRow;
     return toPostDto(post);

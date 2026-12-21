@@ -19,7 +19,7 @@ export default function WritePage() {
         onSubmit={async (input) => {
           await api.createPost(input);
           await qc.invalidateQueries({ queryKey: ['posts'] });
-          router.push(`/?c=${input.category}`);
+          router.push('/');
           router.refresh();
         }}
       />

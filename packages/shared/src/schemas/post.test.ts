@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CreatePostInput } from './post.js';
 
 describe('CreatePostInput', () => {
-  const base = { category: 'STUDY' as const };
+  const base = {};
 
   it('accepts a 500-char body', () => {
     expect(CreatePostInput.safeParse({ ...base, body: 'a'.repeat(500) }).success).toBe(true);
@@ -16,8 +16,10 @@ describe('CreatePostInput', () => {
     expect(CreatePostInput.safeParse({ ...base, body: '   ' }).success).toBe(false);
   });
 
-  it('rejects unknown category', () => {
-    expect(CreatePostInput.safeParse({ category: 'MUSIC', body: 'hi' }).success).toBe(false);
+  it('has no category: accepts a body alone and drops a stray category field', () => {
+    const r = CreatePostInput.safeParse({ body: 'hi', category: 'STUDY' });
+    expect(r.success).toBe(true);
+    expect(r.data).not.toHaveProperty('category');
   });
 
   it('accepts youtube.com and youtu.be urls', () => {

@@ -33,7 +33,7 @@ export function updatePostEverywhere(qc: QueryClient, id: string, fn: (p: PostDt
 
 /** 모든 글 관련 쿼리 키는 'posts'로 시작한다. */
 export const postKeys = {
-  feed: (category: string, viewer: string) => ['posts', 'feed', category, viewer] as const,
+  feed: (viewer: string) => ['posts', 'feed', viewer] as const,
   detail: (id: string, viewer: string) => ['posts', 'detail', id, viewer] as const,
   user: (handle: string, viewer: string) => ['posts', 'user', handle, viewer] as const,
   bookmarks: (viewer: string) => ['posts', 'bookmarks', viewer] as const,

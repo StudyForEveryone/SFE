@@ -1,14 +1,5 @@
 import { z } from 'zod';
 
-export const Category = z.enum(['STUDY', 'ADMISSION', 'CAREER']);
-export type Category = z.infer<typeof Category>;
-
-export const CATEGORY_LABEL: Record<Category, string> = {
-  STUDY: '공부법',
-  ADMISSION: '입시',
-  CAREER: '진로',
-};
-
 export const Role = z.enum(['USER', 'ADMIN']);
 export type Role = z.infer<typeof Role>;
 

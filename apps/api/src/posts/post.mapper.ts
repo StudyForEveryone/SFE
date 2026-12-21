@@ -10,7 +10,6 @@ export type PostRow = Post & {
 
 export const toPostDto = (p: PostRow): PostDto => ({
   id: p.id,
-  category: p.category,
   body: p.body,
   youtubeUrl: p.youtubeUrl,
   author: toAuthor(p.author),

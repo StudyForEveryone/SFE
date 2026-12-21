@@ -1,10 +1,9 @@
 'use client';
 
-import { CATEGORY_LABEL, CreatePostInput, POST_MAX, type Category } from '@sfe/shared';
+import { CreatePostInput, POST_MAX } from '@sfe/shared';
 import { useState, type FormEvent } from 'react';
 
 export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => Promise<void> | void }) {
-  const [category, setCategory] = useState<Category | null>(null);
   const [body, setBody] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -12,12 +11,11 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
 
   const length = body.length;
   const over = body.trim().length > POST_MAX;
-  const canSubmit = !!category && body.trim().length > 0 && !over && !busy;
+  const canSubmit = body.trim().length > 0 && !over && !busy;
 
   async function handle(e: FormEvent) {
     e.preventDefault();
     const parsed = CreatePostInput.safeParse({
-      category,
       body,
       youtubeUrl: youtubeUrl.trim() || undefined,
     });
@@ -38,36 +36,12 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
 
   return (
     <form onSubmit={handle} className="space-y-4 p-4">
-      <fieldset>
-        <legend className="mb-2 text-sm font-semibold">어떤 이야기인가요?</legend>
-        <div className="flex gap-2">
-          {(Object.keys(CATEGORY_LABEL) as Category[]).map((c) => (
-            <label
-              key={c}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 ${
-                category === c ? 'border-brand-500 bg-brand-50 font-semibold text-brand-600' : 'border-line text-muted'
-              }`}
-            >
-              <input
-                type="radio"
-                name="category"
-                value={c}
-                checked={category === c}
-                onChange={() => setCategory(c)}
-                className="sr-only"
-              />
-              {CATEGORY_LABEL[c]}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
       <div>
         <textarea
           aria-label="본문"
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="몇 초 만에 읽히는 짧은 꿀팁이나 경험담을 나눠주세요"
+          placeholder="지금 무슨 생각을 하고 있나요?"
           rows={7}
           className="w-full resize-none rounded-2xl border border-line p-4 text-[15px] leading-relaxed outline-none focus:border-brand-500"
         />
