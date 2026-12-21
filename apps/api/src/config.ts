@@ -22,6 +22,10 @@ export const config = {
   get googleClientId() {
     return process.env.GOOGLE_CLIENT_ID || undefined;
   },
+  /** YouTube Data API 키. 없으면 트렌드 수집 비활성. */
+  get youtubeApiKey() {
+    return process.env.YOUTUBE_API_KEY || undefined;
+  },
   get throttleLimit() {
     // 읽기는 Vercel 서버 렌더링이 몇 개 IP로 몰아서 호출하므로 넉넉하게. 엄격한 제한은 쓰기에만.
     return Number(process.env.THROTTLE_LIMIT ?? 1000);
