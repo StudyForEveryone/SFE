@@ -21,7 +21,7 @@ describe('Composer', () => {
     await userEvent.click(box);
     await userEvent.paste('a'.repeat(501));
     const counter = screen.getByText('501 / 500');
-    expect(counter).toHaveClass('text-rose-500');
+    expect(counter).toHaveClass('text-danger');
     expect(screen.getByRole('button', { name: '올리기' })).toBeDisabled();
   });
 

@@ -32,13 +32,13 @@ export function TrendingVideoCard({
           {/* 유튜브가 제공하는 썸네일 주소를 그대로 쓴다 (저장·재가공하지 않음). */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={video.thumbnailUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-black/60 text-2xl text-white transition group-hover:bg-brand-500">
+          <span className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-black/60 text-2xl text-on-accent transition group-hover:bg-black/80">
             ▶
           </span>
         </button>
       )}
       <div className="mt-2 flex items-start gap-2">
-        <span className="mt-0.5 w-6 shrink-0 text-center text-sm font-bold text-brand-500">{video.rank}</span>
+        <span className="mt-0.5 w-6 shrink-0 text-center text-sm font-bold text-ink">{video.rank}</span>
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{video.title}</h3>
           <p className="mt-0.5 text-xs text-muted">
@@ -64,7 +64,7 @@ export function TrendingVideoCard({
             <button
               type="button"
               onClick={() => onHide(video.youtubeId)}
-              className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-50"
+              className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs text-muted hover:bg-surface hover:text-danger"
             >
               숨기기
             </button>

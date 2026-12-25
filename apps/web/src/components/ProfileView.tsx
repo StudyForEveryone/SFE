@@ -85,7 +85,7 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         value={displayName}
         maxLength={30}
         onChange={(e) => setDisplayName(e.target.value)}
-        className="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-brand-500"
+        className="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-ink"
       />
       <textarea
         aria-label="소개"
@@ -94,11 +94,11 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         rows={3}
         onChange={(e) => setBio(e.target.value)}
         placeholder="나를 한 줄로 소개해 주세요"
-        className="w-full resize-none rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-brand-500"
+        className="w-full resize-none rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-ink"
       />
-      {error && <p className="text-sm text-rose-500">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" className="rounded-full bg-brand-500 px-4 py-1.5 text-sm font-semibold text-white">
+        <button type="submit" className="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-paper hover:opacity-85">
           저장
         </button>
         <button type="button" onClick={onDone} className="rounded-full px-4 py-1.5 text-sm text-muted hover:bg-surface">

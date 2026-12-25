@@ -15,7 +15,7 @@ export function LegalDoc({ title, children }: { title: string; children: ReactNo
 
 export function Contact() {
   return CONTACT_EMAIL ? (
-    <a className="text-brand-500 underline" href={`mailto:${CONTACT_EMAIL}`}>
+    <a className="text-ink underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
       {CONTACT_EMAIL}
     </a>
   ) : (

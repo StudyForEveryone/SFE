@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { Avatar } from './Avatar';
 import { BottomNav } from './BottomNav';
 import { PenIcon } from './icons';
+import { ThemeToggle } from './ThemeToggle';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { me, ready } = useAuth();
@@ -18,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         href={href}
         aria-current={active ? 'page' : undefined}
         className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${
-          active ? 'bg-brand-50 text-brand-600' : 'text-muted hover:bg-surface'
+          active ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
         }`}
       >
         {label}
@@ -26,9 +27,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   };
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col border-line bg-white sm:border-x">
-      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-white/85 px-4 backdrop-blur">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-500">
+    <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col border-line bg-paper sm:border-x">
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-paper/85 px-4 backdrop-blur">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-ink">
           SFE
         </Link>
         {/* 넓은 화면에서는 하단 메뉴가 숨겨지므로 위쪽에 메뉴를 둔다. */}
@@ -37,9 +38,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           {tab('/trending', '트렌드')}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/write"
-            className="hidden items-center gap-1 rounded-full bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-brand-600 sm:flex"
+            className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper hover:opacity-85 sm:flex"
           >
             <PenIcon width={16} height={16} /> 글쓰기
           </Link>
