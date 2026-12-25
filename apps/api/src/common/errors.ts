@@ -12,5 +12,7 @@ export const forbidden = (message = '권한이 없어요') =>
   new ApiException(HttpStatus.FORBIDDEN, 'FORBIDDEN', message);
 export const unauthorized = (message = '로그인이 필요해요') =>
   new ApiException(HttpStatus.UNAUTHORIZED, 'UNAUTHORIZED', message);
+export const conflict = (code: string, message: string) =>
+  new ApiException(HttpStatus.CONFLICT, code, message);
 export const badRequest = (code: string, message: string) =>
   new ApiException(HttpStatus.BAD_REQUEST, code, message);

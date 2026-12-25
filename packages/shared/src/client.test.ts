@@ -107,4 +107,31 @@ describe('createApiClient', () => {
     ]);
     expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({ before: '2026-12-25T00:00:00.000Z' });
   });
+
+  it('calls the battle endpoints', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(200, { topic: null, entries: [], myEntryCount: 0, lastWinner: null }))
+      .mockResolvedValueOnce(jsonResponse(201, { id: 'p1' }))
+      .mockResolvedValueOnce(jsonResponse(200, []))
+      .mockResolvedValueOnce(jsonResponse(200, []))
+      .mockResolvedValueOnce(jsonResponse(201, { id: 't1' }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => 't', fetch: fetchMock });
+    await api.getCurrentBattle();
+    await api.createBattleEntry({ body: '드립' });
+    await api.getBattleWinners();
+    await api.getBattleTopics();
+    await api.createBattleTopic({ startsOn: '2026-12-28', title: '주제' });
+    await api.deleteBattleTopic('t 1');
+    const calls = fetchMock.mock.calls.map(([url, init]) => `${init.method} ${url}`);
+    expect(calls).toEqual([
+      'GET http://x/api/v1/battles/current',
+      'POST http://x/api/v1/battles/current/entries',
+      'GET http://x/api/v1/battles/winners',
+      'GET http://x/api/v1/battles/topics',
+      'POST http://x/api/v1/battles/topics',
+      'DELETE http://x/api/v1/battles/topics/t%201',
+    ]);
+  });
 });

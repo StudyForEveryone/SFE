@@ -5,6 +5,7 @@ import { IpThrottlerGuard } from './common/throttle';
 import { config } from './config';
 import { HealthController } from './health.controller';
 import { AuthModule } from './auth/auth.module';
+import { BattlesModule } from './battles/battles.module';
 import { CommentsModule } from './comments/comments.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { PostsModule } from './posts/posts.module';
@@ -26,6 +27,7 @@ import { UsersModule } from './users/users.module';
     ReactionsModule,
     TrendingModule,
     NotificationsModule,
+    BattlesModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: IpThrottlerGuard }],

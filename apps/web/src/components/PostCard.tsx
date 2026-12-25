@@ -7,6 +7,7 @@ import type { MouseEvent } from 'react';
 import { card, cardInteractive } from '@/lib/card';
 import { formatRelative } from '@/lib/format';
 import { Avatar } from './Avatar';
+import { Crown } from './Crown';
 import { BookmarkIcon, ChatIcon, HeartIcon } from './icons';
 import { RoleBadge } from './RoleBadge';
 import { YoutubeEmbed } from './YoutubeEmbed';
@@ -20,7 +21,11 @@ export interface PostCardProps {
   onDelete?: (post: PostDto) => void;
   /** 상세 화면에서는 본문을 링크로 감싸지 않는다 */
   linkBody?: boolean;
+  /** 밈 배틀 순위 (1부터) */
+  rank?: number;
 }
+
+const MEDALS = ['🥇', '🥈', '🥉'];
 
 export function PostCard({
   post,
@@ -30,6 +35,7 @@ export function PostCard({
   onToggleBookmark,
   onDelete,
   linkBody = true,
+  rank,
 }: PostCardProps) {
   const router = useRouter();
   // 카드 빈 곳을 누르면 글로 이동. 링크·버튼·영상·글자 선택은 그대로 둔다.
@@ -51,9 +57,15 @@ export function PostCard({
       </Link>
       <div className="min-w-0 flex-1">
         <header className="flex flex-wrap items-center gap-x-1.5 text-sm">
+          {rank !== undefined && (
+            <span aria-label={`${rank}위`} className="mr-0.5 text-lg leading-none font-black">
+              {MEDALS[rank - 1] ?? `#${rank}`}
+            </span>
+          )}
           <Link href={`/u/${post.author.handle}`} className="font-extrabold hover:underline">
             {post.author.displayName}
           </Link>
+          <Crown crowned={post.author.crowned} />
           <RoleBadge role={post.author.role} />
           <span className="text-muted">
             @{post.author.handle} ·{' '}
@@ -61,6 +73,14 @@ export function PostCard({
               {formatRelative(post.createdAt)}
             </time>
           </span>
+          {post.inBattle && (
+            <Link
+              href="/battle"
+              className="ml-auto rounded-full border border-ink bg-pop-yellow px-2 py-0.5 text-[11px] font-extrabold text-on-pop"
+            >
+              #밈배틀
+            </Link>
+          )}
         </header>
 
         {linkBody ? (

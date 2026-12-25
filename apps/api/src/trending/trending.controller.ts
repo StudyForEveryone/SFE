@@ -6,7 +6,7 @@ import { CurrentUser, type AuthUser } from '../common/current-user.decorator';
 import { ApiException, forbidden } from '../common/errors';
 import { WriteThrottle } from '../common/throttle';
 import { ZodPipe } from '../common/zod.pipe';
-import { CronGuard } from './cron.guard';
+import { CronGuard } from '../cron/cron.guard';
 import { TrendingService } from './trending.service';
 
 const requireAdmin = (user: AuthUser) => {

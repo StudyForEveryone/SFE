@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { Me, ProfileDto, UpdateMeInput } from '@sfe/shared';
 import { notFound } from '../common/errors';
 import { PrismaService } from '../prisma/prisma.service';
-import { toMe } from './user.mapper';
+import { toMe, isCrowned } from './user.mapper';
 
 @Injectable()
 export class UsersService {
@@ -32,6 +32,7 @@ export class UsersService {
       displayName: user.displayName,
       bio: user.bio,
       role: user.role,
+      crowned: isCrowned(user.crownUntil),
       postCount,
       createdAt: user.createdAt.toISOString(),
     };

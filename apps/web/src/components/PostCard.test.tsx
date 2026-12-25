@@ -11,11 +11,12 @@ const post = (over: Partial<PostDto> = {}): PostDto => ({
   id: 'p1',
   body: '6모 국어 3등급→1등급,\n바꾼 건 딱 하나',
   youtubeUrl: null,
-  author: { handle: 'goh3', displayName: '고3생존기', role: 'USER' },
+  author: { handle: 'goh3', displayName: '고3생존기', role: 'USER', crowned: false },
   likeCount: 128,
   commentCount: 24,
   likedByMe: false,
   bookmarkedByMe: false,
+  inBattle: false,
   createdAt: new Date().toISOString(),
   ...over,
 });
@@ -39,7 +40,7 @@ describe('PostCard', () => {
     expect(screen.queryByText('운영진')).not.toBeInTheDocument();
     rerender(
       <PostCard
-        post={post({ author: { handle: 'sfe_official', displayName: 'SFE 운영진', role: 'ADMIN' } })}
+        post={post({ author: { handle: 'sfe_official', displayName: 'SFE 운영진', role: 'ADMIN', crowned: false } })}
         authed={false}
         onRequireLogin={noop}
         onToggleLike={noop}
@@ -114,5 +115,30 @@ describe('PostCard as a floating card', () => {
     );
     await userEvent.click(screen.getByRole('article'));
     expect(push).not.toHaveBeenCalled();
+  });
+});
+
+describe('PostCard battle marks', () => {
+  it('shows a #밈배틀 chip linking to the battle for battle entries', () => {
+    render(<PostCard post={post({ inBattle: true })} authed={false} onRequireLogin={noop} onToggleLike={noop} onToggleBookmark={noop} />);
+    expect(screen.getByRole('link', { name: '#밈배틀' })).toHaveAttribute('href', '/battle');
+  });
+
+  it('puts a crown next to last week’s winner', () => {
+    render(
+      <PostCard
+        post={post({ author: { handle: 'goh3', displayName: '고3생존기', role: 'USER', crowned: true } })}
+        authed={false}
+        onRequireLogin={noop}
+        onToggleLike={noop}
+        onToggleBookmark={noop}
+      />,
+    );
+    expect(screen.getByLabelText('주간 밈 배틀 우승자')).toHaveTextContent('👑');
+  });
+
+  it('shows a medal when ranked', () => {
+    render(<PostCard post={post()} rank={1} authed={false} onRequireLogin={noop} onToggleLike={noop} onToggleBookmark={noop} />);
+    expect(screen.getByLabelText('1위')).toHaveTextContent('🥇');
   });
 });

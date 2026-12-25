@@ -14,9 +14,13 @@ export interface FeedProps {
   initialPage?: Page<PostDto>;
   empty?: ReactNode;
   enabled?: boolean;
+  /** 순위(1, 2, 3…)를 붙인다 — 밈 배틀 */
+  ranked?: boolean;
+  /** 카드 위에 붙일 머리말 — 명예의 전당 */
+  itemHeader?: (post: PostDto) => ReactNode;
 }
 
-export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }: FeedProps) {
+export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true, ranked = false, itemHeader }: FeedProps) {
   const actions = usePostActions();
   const router = useRouter();
   const q = useInfiniteQuery({
@@ -59,16 +63,19 @@ export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }
 
   return (
     <div className={cardList}>
-      {posts.map((post) => (
+      {posts.map((post, i) => (
+        <div key={post.id}>
+          {itemHeader?.(post)}
         <PostCard
-          key={post.id}
           post={post}
+          rank={ranked ? i + 1 : undefined}
           authed={actions.authed}
           onRequireLogin={actions.requireLogin}
           onToggleLike={actions.toggleLike}
           onToggleBookmark={actions.toggleBookmark}
           onDelete={actions.canDelete(post) ? (p) => void actions.remove(p).then(() => router.refresh()) : undefined}
         />
+        </div>
       ))}
       <div ref={sentinel} />
       {isFetchingNextPage && <FeedSkeleton count={1} nested />}

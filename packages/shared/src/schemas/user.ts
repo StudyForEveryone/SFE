@@ -21,6 +21,8 @@ export interface AuthorDto {
   handle: string;
   displayName: string;
   role: Role;
+  /** 지난 주간 밈 배틀 우승자 (우승 후 7일) */
+  crowned: boolean;
 }
 
 export interface ProfileDto {
@@ -28,6 +30,7 @@ export interface ProfileDto {
   displayName: string;
   bio: string | null;
   role: Role;
+  crowned: boolean;
   postCount: number;
   createdAt: string;
 }

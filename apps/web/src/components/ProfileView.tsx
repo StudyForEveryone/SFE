@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { postKeys } from '@/lib/post-cache';
 import { Avatar } from './Avatar';
+import { Crown } from './Crown';
 import { Feed } from './Feed';
 import { RoleBadge } from './RoleBadge';
 
@@ -26,6 +27,7 @@ export function ProfileView({ profile }: { profile: ProfileDto }) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <h1 className="truncate text-2xl font-black tracking-tight">{shown.displayName}</h1>
+              <Crown crowned={profile.crowned} />
               <RoleBadge role={shown.role} />
             </div>
             <p className="text-sm text-muted">@{shown.handle}</p>

@@ -10,6 +10,7 @@ import { formatRelative } from '@/lib/format';
 import { updatePostEverywhere } from '@/lib/post-cache';
 import { usePostActions } from '@/lib/use-post-actions';
 import { Avatar } from './Avatar';
+import { Crown } from './Crown';
 import { RoleBadge } from './RoleBadge';
 
 export function CommentSection({ postId }: { postId: string }) {
@@ -65,7 +66,8 @@ export function CommentSection({ postId }: { postId: string }) {
             </Link>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 text-sm">
-                <span className="font-semibold">{c.author.displayName}</span>
+                <span className="font-extrabold">{c.author.displayName}</span>
+                <Crown crowned={c.author.crowned} />
                 <RoleBadge role={c.author.role} />
                 <time className="text-muted" dateTime={c.createdAt} suppressHydrationWarning>
                   · {formatRelative(c.createdAt)}

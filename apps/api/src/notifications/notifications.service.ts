@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import type { AuthorDto, NotificationDto, NotificationsDto, UnreadCountDto } from '@sfe/shared';
 import { PrismaService } from '../prisma/prisma.service';
-import { toAuthor } from '../users/user.mapper';
+import { authorSelect, toAuthor } from '../users/user.mapper';
 
 type Tx = Prisma.TransactionClient;
 
@@ -58,8 +58,8 @@ export class NotificationsService {
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: SCAN_LIMIT,
       include: {
-        actor: { select: { handle: true, displayName: true, role: true } },
-        post: { select: { id: true, body: true } },
+        actor: { select: authorSelect },
+        post: { select: { id: true, body: true, battleTopic: { select: { title: true } } } },
         comment: { select: { body: true } },
       },
     });
@@ -80,6 +80,17 @@ export class NotificationsService {
         likeGroups.set(r.postId, g);
         // 묶음 객체를 그대로 넣어 두고, 같은 글의 이전 좋아요가 나오면 위에서 갱신된다.
         items.push(Object.assign(g, { type: 'LIKE' as const, id: `like:${r.postId}`, post, createdAt: r.createdAt.toISOString() }));
+      } else if (r.type === 'BATTLE_RESULT') {
+        items.push({
+          type: 'BATTLE_RESULT',
+          id: r.id,
+          post,
+          topicTitle: r.post.battleTopic?.title ?? '',
+          winner: toAuthor(r.actor),
+          won: r.actorId === userId,
+          createdAt: r.createdAt.toISOString(),
+          unread: !r.readAt,
+        });
       } else {
         items.push({
           type: 'COMMENT',

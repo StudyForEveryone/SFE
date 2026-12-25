@@ -27,6 +27,8 @@ model User {
   provider    AuthProviderKind
   providerId  String
   createdAt   DateTime         @default(now())
+  /// 주간 밈 배틀 우승 왕관이 붙어 있는 시각까지
+  crownUntil  DateTime?
 
   posts              Post[]
   comments           Comment[]
@@ -40,16 +42,20 @@ model User {
 }
 
 model Post {
-  id           String    @id @default(cuid())
-  authorId     String
-  body         String
-  youtubeUrl   String?
-  likeCount    Int       @default(0)
-  commentCount Int       @default(0)
-  createdAt    DateTime  @default(now())
-  deletedAt    DateTime?
+  id            String    @id @default(cuid())
+  authorId      String
+  body          String
+  youtubeUrl    String?
+  likeCount     Int       @default(0)
+  commentCount  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  deletedAt     DateTime?
+  /// 주간 밈 배틀 참가작이면 그 주제
+  battleTopicId String?
 
   author        User           @relation(fields: [authorId], references: [id])
+  battleTopic   BattleTopic?   @relation("BattleEntries", fields: [battleTopicId], references: [id])
+  wonBattle     BattleTopic?   @relation("BattleWinner")
   comments      Comment[]
   likes         Like[]
   bookmarks     Bookmark[]
@@ -57,6 +63,7 @@ model Post {
 
   @@index([createdAt(sort: Desc), id(sort: Desc)])
   @@index([authorId, createdAt(sort: Desc)])
+  @@index([battleTopicId, likeCount(sort: Desc), createdAt])
 }
 
 model Comment {
@@ -139,6 +146,7 @@ model HiddenTrendingVideo {
 enum NotificationType {
   LIKE
   COMMENT
+  BATTLE_RESULT
 }
 
 /// 내 글에 달린 좋아요·댓글. 좋아요는 (actor, post)당 최대 1개(취소하면 삭제), 댓글은 댓글당 1개.
@@ -159,4 +167,21 @@ model Notification {
 
   @@index([recipientId, createdAt(sort: Desc)])
   @@index([type, actorId, postId])
+}
+
+/// 주간 밈 배틀 주제. 월요일 0시(KST)부터 다음 월요일 0시까지.
+model BattleTopic {
+  id           String    @id @default(cuid())
+  title        String
+  description  String?
+  startsAt     DateTime  @unique
+  endsAt       DateTime
+  closedAt     DateTime?
+  winnerPostId String?   @unique
+  createdAt    DateTime  @default(now())
+
+  entries    Post[] @relation("BattleEntries")
+  winnerPost Post?  @relation("BattleWinner", fields: [winnerPostId], references: [id])
+
+  @@index([closedAt, endsAt])
 }
