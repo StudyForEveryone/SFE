@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { cardList } from '@/lib/card';
 import { Feed } from './Feed';
 import { TrendingVideoCard } from './TrendingVideoCard';
 
@@ -68,7 +69,7 @@ export function TrendingView({
           </div>
         </div>
 
-        <div role="tabpanel">
+        <div role="tabpanel" className={cardList}>
           {videos.isPending ? (
             <div className="p-10 text-center text-sm text-muted">불러오는 중…</div>
           ) : videos.isError ? (

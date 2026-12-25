@@ -30,6 +30,7 @@ export function PostDetail({ initialPost }: { initialPost: PostDto }) {
           ← 뒤로
         </button>
       </div>
+      <div className="px-3 pt-3 pb-1 sm:px-4">
       <PostCard
         post={post}
         linkBody={false}
@@ -45,6 +46,7 @@ export function PostDetail({ initialPost }: { initialPost: PostDto }) {
             : undefined
         }
       />
+      </div>
       <CommentSection postId={post.id} />
     </>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { card, cardInteractive } from '@/lib/card';
 import { TrendIcon } from './icons';
 
 /** 홈 피드 맨 위: 트렌드 탭으로 가는 입구. */
@@ -6,7 +7,7 @@ export function TrendingTeaser() {
   return (
     <Link
       href="/trending"
-      className="flex items-center gap-3 border-b border-line px-4 py-3 transition hover:bg-surface"
+      className={`mx-3 mt-3 flex items-center gap-3 px-4 py-3 sm:mx-4 ${card} ${cardInteractive}`}
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-ink">
         <TrendIcon width={18} height={18} />

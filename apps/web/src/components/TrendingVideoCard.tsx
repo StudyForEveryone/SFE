@@ -2,6 +2,7 @@
 
 import type { TrendingVideoDto } from '@sfe/shared';
 import { useState } from 'react';
+import { card } from '@/lib/card';
 import { formatCount, formatRelative } from '@/lib/format';
 import { YoutubeEmbed } from './YoutubeEmbed';
 
@@ -19,15 +20,17 @@ export function TrendingVideoCard({
   const [playing, setPlaying] = useState(false);
 
   return (
-    <article className={`border-b border-line px-4 py-4 ${video.hidden ? 'opacity-50' : ''}`}>
+    <article className={`p-2 ${card} ${video.hidden ? 'opacity-50' : ''}`}>
       {playing ? (
-        <YoutubeEmbed url={`https://youtu.be/${video.youtubeId}`} autoplay />
+        <div className="[&>div]:mt-0 [&>div]:rounded-xl">
+          <YoutubeEmbed url={`https://youtu.be/${video.youtubeId}`} autoplay />
+        </div>
       ) : (
         <button
           type="button"
           aria-label={`${video.title} 재생`}
           onClick={() => setPlaying(true)}
-          className="group relative mt-3 block aspect-video w-full overflow-hidden rounded-2xl border border-line bg-black"
+          className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-black"
         >
           {/* 유튜브가 제공하는 썸네일 주소를 그대로 쓴다 (저장·재가공하지 않음). */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -37,7 +40,7 @@ export function TrendingVideoCard({
           </span>
         </button>
       )}
-      <div className="mt-2 flex items-start gap-2">
+      <div className="mt-2 flex items-start gap-2 px-2 pb-1">
         <span className="mt-0.5 w-6 shrink-0 text-center text-sm font-bold text-ink">{video.rank}</span>
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{video.title}</h3>

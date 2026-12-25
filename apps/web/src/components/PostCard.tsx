@@ -1,5 +1,10 @@
+'use client';
+
 import type { PostDto } from '@sfe/shared';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type { MouseEvent } from 'react';
+import { card, cardInteractive } from '@/lib/card';
 import { formatRelative } from '@/lib/format';
 import { Avatar } from './Avatar';
 import { BookmarkIcon, ChatIcon, HeartIcon } from './icons';
@@ -26,11 +31,21 @@ export function PostCard({
   onDelete,
   linkBody = true,
 }: PostCardProps) {
+  const router = useRouter();
+  // 카드 빈 곳을 누르면 글로 이동. 링크·버튼·영상·글자 선택은 그대로 둔다.
+  const openPost = (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('a, button, iframe, input, textarea')) return;
+    if (window.getSelection()?.toString()) return;
+    router.push(`/posts/${post.id}`);
+  };
   const guard = (fn: (p: PostDto) => void) => () => (authed ? fn(post) : onRequireLogin());
   const body = <p className="mt-1 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{post.body}</p>;
 
   return (
-    <article className="flex gap-3 border-b border-line px-4 py-4">
+    <article
+      onClick={linkBody ? openPost : undefined}
+      className={`flex gap-3 p-4 ${card} ${linkBody ? cardInteractive : ''}`}
+    >
       <Link href={`/u/${post.author.handle}`} className="shrink-0">
         <Avatar handle={post.author.handle} name={post.author.displayName} />
       </Link>
