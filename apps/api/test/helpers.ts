@@ -20,7 +20,7 @@ export async function createTestApp(
 export async function resetDb(app: INestApplication): Promise<void> {
   const prisma = app.get(PrismaService);
   await prisma.$executeRawUnsafe(
-    'TRUNCATE "Like", "Bookmark", "Comment", "Post", "RefreshToken", "User", "TrendingVideo", "HiddenTrendingVideo" RESTART IDENTITY CASCADE',
+    'TRUNCATE "Like", "Bookmark", "Comment", "Post", "RefreshToken", "User", "TrendingVideo", "HiddenTrendingVideo", "Notification" RESTART IDENTITY CASCADE',
   );
 }
 

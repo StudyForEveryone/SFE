@@ -2,6 +2,7 @@ import type { AuthResult, TokenPair } from './schemas/auth.js';
 import type { CommentDto } from './schemas/comment.js';
 import type { CreateCommentInput } from './schemas/comment.js';
 import type { Page } from './schemas/common.js';
+import type { NotificationsDto, UnreadCountDto } from './schemas/notification.js';
 import type { CreatePostInput, FeedQuery, PostDto } from './schemas/post.js';
 import type { TrendingSource, TrendingVideosDto } from './schemas/trending.js';
 import type { Me, ProfileDto, UpdateMeInput } from './schemas/user.js';
@@ -92,6 +93,9 @@ export function createApiClient(opts: ApiClientOptions) {
     getTrendingPosts: () => request<PostDto[]>('GET', '/trending/posts'),
     hideTrendingVideo: (youtubeId: string) => request<void>('PUT', `/trending/videos/${enc(youtubeId)}/hidden`),
     unhideTrendingVideo: (youtubeId: string) => request<void>('DELETE', `/trending/videos/${enc(youtubeId)}/hidden`),
+    getNotifications: () => request<NotificationsDto>('GET', '/notifications'),
+    getUnreadNotificationCount: () => request<UnreadCountDto>('GET', '/notifications/unread-count'),
+    markNotificationsRead: (before: string) => request<void>('POST', '/notifications/read', { before }),
   };
 }
 

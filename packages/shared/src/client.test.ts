@@ -88,4 +88,23 @@ describe('createApiClient', () => {
       'DELETE http://x/api/v1/trending/videos/a%20b/hidden',
     ]);
   });
+
+  it('calls the notification endpoints', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(200, { items: [] }))
+      .mockResolvedValueOnce(jsonResponse(200, { count: 3 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const api = createApiClient({ baseUrl: 'http://x/api/v1', getAccessToken: () => 't', fetch: fetchMock });
+    expect(await api.getNotifications()).toEqual({ items: [] });
+    expect(await api.getUnreadNotificationCount()).toEqual({ count: 3 });
+    await api.markNotificationsRead('2026-12-25T00:00:00.000Z');
+    const calls = fetchMock.mock.calls.map(([url, init]) => `${init.method} ${url}`);
+    expect(calls).toEqual([
+      'GET http://x/api/v1/notifications',
+      'GET http://x/api/v1/notifications/unread-count',
+      'POST http://x/api/v1/notifications/read',
+    ]);
+    expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({ before: '2026-12-25T00:00:00.000Z' });
+  });
 });

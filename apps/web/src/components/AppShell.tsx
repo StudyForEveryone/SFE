@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { Avatar } from './Avatar';
 import { BottomNav } from './BottomNav';
 import { PenIcon } from './icons';
+import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -39,6 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
+          {me && <NotificationBell />}
           <Link
             href="/write"
             className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper hover:opacity-85 sm:flex"
