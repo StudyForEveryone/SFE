@@ -47,7 +47,7 @@ export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }
     return (
       <div className="p-10 text-center text-sm text-muted">
         불러오지 못했어요.{' '}
-        <button className="font-semibold text-brand-600" onClick={() => q.refetch()}>
+        <button className="font-semibold text-ink underline underline-offset-2" onClick={() => q.refetch()}>
           다시 시도
         </button>
       </div>

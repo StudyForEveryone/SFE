@@ -1,4 +1,5 @@
-const COLORS = ['bg-violet-500', 'bg-sky-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-indigo-500'];
+// 팔레트(globals.css)의 프로필 색. 클래스 이름은 Tailwind가 찾을 수 있게 그대로 적는다.
+const COLORS = ['bg-avatar-1', 'bg-avatar-2', 'bg-avatar-3', 'bg-avatar-4', 'bg-avatar-5', 'bg-avatar-6'];
 
 function colorFor(handle: string) {
   let h = 0;
@@ -9,7 +10,7 @@ function colorFor(handle: string) {
 export function Avatar({ handle, name, size = 40 }: { handle: string; name: string; size?: number }) {
   return (
     <span
-      className={`${colorFor(handle)} inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white`}
+      className={`${colorFor(handle)} inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-on-accent`}
       style={{ width: size, height: size, fontSize: size * 0.42 }}
       aria-hidden
     >

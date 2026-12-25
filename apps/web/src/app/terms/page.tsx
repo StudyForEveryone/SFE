@@ -44,7 +44,7 @@ export default function TermsPage() {
         <li>트렌드 탭의 영상은 YouTube API 서비스로 가져온 YouTube 콘텐츠이며, 영상의 권리는 각 제작자와 YouTube에 있습니다.</li>
         <li>
           트렌드 영상을 보는 것은{' '}
-          <a className="text-brand-500 underline" href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">
+          <a className="text-ink underline underline-offset-2" href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">
             YouTube 서비스 약관
           </a>
           에 동의하는 것으로 봅니다.
@@ -58,7 +58,7 @@ export default function TermsPage() {
       <h2>8. 탈퇴</h2>
       <p>
         언제든지 탈퇴할 수 있습니다. 아래 연락처로 요청하면 지체 없이 처리하며, 개인정보는{' '}
-        <Link href="/privacy" className="text-brand-500 underline">
+        <Link href="/privacy" className="text-ink underline underline-offset-2">
           개인정보처리방침
         </Link>
         에 따라 파기합니다.

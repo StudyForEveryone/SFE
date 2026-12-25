@@ -43,9 +43,9 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           onChange={(e) => setBody(e.target.value)}
           placeholder="지금 무슨 생각을 하고 있나요?"
           rows={7}
-          className="w-full resize-none rounded-2xl border border-line p-4 text-[15px] leading-relaxed outline-none focus:border-brand-500"
+          className="w-full resize-none rounded-2xl border border-line p-4 text-[15px] leading-relaxed outline-none focus:border-ink"
         />
-        <p className={`mt-1 text-right text-xs ${length > POST_MAX ? 'font-semibold text-rose-500' : 'text-muted'}`}>
+        <p className={`mt-1 text-right text-xs ${length > POST_MAX ? 'font-semibold text-danger' : 'text-muted'}`}>
           {length} / {POST_MAX}
         </p>
       </div>
@@ -61,16 +61,16 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           value={youtubeUrl}
           onChange={(e) => setYoutubeUrl(e.target.value)}
           placeholder="https://youtu.be/..."
-          className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-brand-500"
+          className="w-full rounded-xl border border-line px-4 py-2.5 text-sm outline-none focus:border-ink"
         />
       </div>
 
-      {error && <p className="text-sm text-rose-500">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
 
       <button
         type="submit"
         disabled={!canSubmit}
-        className="w-full rounded-xl bg-brand-500 py-3 text-sm font-semibold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded-xl bg-ink py-3 text-sm font-semibold text-paper hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {busy ? '올리는 중…' : '올리기'}
       </button>

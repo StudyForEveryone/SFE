@@ -44,7 +44,7 @@ export function TrendingView({
   return (
     <>
       <section aria-labelledby="trending-videos">
-        <div className="sticky top-14 z-10 border-b border-line bg-white/90 backdrop-blur">
+        <div className="sticky top-14 z-10 border-b border-line bg-paper/90 backdrop-blur">
           <h2 id="trending-videos" className="px-4 pt-3 text-lg font-bold">
             지금 뜨는 영상
           </h2>
@@ -58,8 +58,8 @@ export function TrendingView({
                 onClick={() => setSource(t.source)}
                 className={`rounded-full border px-4 py-1.5 text-sm transition ${
                   source === t.source
-                    ? 'border-brand-500 bg-brand-50 font-semibold text-brand-600'
-                    : 'border-line text-muted hover:bg-surface'
+                    ? 'border-ink bg-ink font-semibold text-paper'
+                    : 'border-line text-muted hover:text-ink'
                 }`}
               >
                 {t.label}
@@ -74,7 +74,7 @@ export function TrendingView({
           ) : videos.isError ? (
             <div className="p-10 text-center text-sm text-muted">
               불러오지 못했어요.{' '}
-              <button className="font-semibold text-brand-600" onClick={() => videos.refetch()}>
+              <button className="font-semibold text-ink underline underline-offset-2" onClick={() => videos.refetch()}>
                 다시 시도
               </button>
             </div>
@@ -114,7 +114,7 @@ export function TrendingView({
           empty={
             <>
               유튜브 링크를 넣어 밈을 공유해 보세요.{' '}
-              <Link href="/write" className="font-semibold text-brand-600">
+              <Link href="/write" className="font-semibold text-ink underline underline-offset-2">
                 글쓰기
               </Link>
             </>

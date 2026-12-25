@@ -63,12 +63,12 @@ export function PostCard({
             aria-label={post.likedByMe ? '좋아요 취소' : '좋아요'}
             aria-pressed={post.likedByMe}
             onClick={guard(onToggleLike)}
-            className={`flex items-center gap-1.5 transition hover:text-rose-500 ${post.likedByMe ? 'text-rose-500' : ''}`}
+            className={`flex items-center gap-1.5 transition hover:text-accent ${post.likedByMe ? 'text-accent' : ''}`}
           >
             <HeartIcon filled={post.likedByMe} />
             <span>{post.likeCount}</span>
           </button>
-          <Link href={`/posts/${post.id}`} aria-label="댓글" className="flex items-center gap-1.5 hover:text-brand-600">
+          <Link href={`/posts/${post.id}`} aria-label="댓글" className="flex items-center gap-1.5 transition hover:text-accent">
             <ChatIcon />
             <span>{post.commentCount}</span>
           </Link>
@@ -77,12 +77,12 @@ export function PostCard({
             aria-label={post.bookmarkedByMe ? '저장 취소' : '저장'}
             aria-pressed={post.bookmarkedByMe}
             onClick={guard(onToggleBookmark)}
-            className={`flex items-center transition hover:text-brand-600 ${post.bookmarkedByMe ? 'text-brand-600' : ''}`}
+            className={`flex items-center transition hover:text-accent ${post.bookmarkedByMe ? 'text-accent' : ''}`}
           >
             <BookmarkIcon filled={post.bookmarkedByMe} />
           </button>
           {onDelete && (
-            <button type="button" onClick={() => onDelete(post)} className="ml-auto text-xs hover:text-rose-500">
+            <button type="button" onClick={() => onDelete(post)} className="ml-auto text-xs hover:text-danger">
               삭제
             </button>
           )}

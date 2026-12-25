@@ -1,23 +1,54 @@
 @import 'tailwindcss';
 
+/* 다크 모드는 <html class="dark">로 켠다 (시스템 설정 또는 사용자 선택). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * SFE 팔레트: 따뜻한 무채색 + 강조색 하나(코랄).
+ * 글자·버튼·로고는 ink/muted만, 코랄(accent)은 좋아요·저장·댓글·프로필에만 쓴다.
+ */
 @theme {
-  --color-brand-50: #eef0ff;
-  --color-brand-500: #5b5bf0;
-  --color-brand-600: #4a48d9;
-  --color-line: #ececf1;
-  --color-surface: #f5f5f8;
-  --color-muted: #7b7d8c;
-  --color-ink: #16161d;
+  --color-canvas: #f6f6f4;
+  --color-paper: #ffffff;
+  --color-surface: #f2f2f0;
+  --color-line: #e8e8e5;
+  --color-muted: #74746f;
+  --color-ink: #1a1a19;
+  --color-accent: #f2553d;
+  --color-danger: #d9412b;
+  --color-on-accent: #ffffff;
+
+  /* 프로필 동그라미: 코랄 계열 + 따뜻한 회색 */
+  --color-avatar-1: #f2553d;
+  --color-avatar-2: #e0784f;
+  --color-avatar-3: #c9452f;
+  --color-avatar-4: #57524d;
+  --color-avatar-5: #8b7f76;
+  --color-avatar-6: #d96a55;
+
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
 }
 
+:root.dark {
+  --color-canvas: #0a0a0a;
+  --color-paper: #141414;
+  --color-surface: #1f1f1e;
+  --color-line: #2b2b2a;
+  --color-muted: #9b9b96;
+  --color-ink: #ececea;
+  --color-accent: #ff6a52;
+  --color-danger: #ff7a66;
+  color-scheme: dark;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
+  color-scheme: light;
 }
 
 body {
-  background: #fafafc;
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

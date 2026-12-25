@@ -71,7 +71,7 @@ export function CommentSection({ postId }: { postId: string }) {
                   · {formatRelative(c.createdAt)}
                 </time>
                 {me && (me.handle === c.author.handle || me.role === 'ADMIN') && (
-                  <button onClick={() => void remove(c)} className="ml-auto text-xs text-muted hover:text-rose-500">
+                  <button onClick={() => void remove(c)} className="ml-auto text-xs text-muted hover:text-danger">
                     삭제
                   </button>
                 )}
@@ -82,7 +82,7 @@ export function CommentSection({ postId }: { postId: string }) {
         ))}
       </ul>
       {q.hasNextPage && (
-        <button onClick={() => void q.fetchNextPage()} className="w-full p-4 text-sm font-semibold text-brand-600">
+        <button onClick={() => void q.fetchNextPage()} className="w-full p-4 text-sm font-semibold text-ink">
           댓글 더 보기
         </button>
       )}
@@ -120,11 +120,11 @@ function CommentForm({ onSubmit }: { onSubmit: (body: string) => Promise<void> }
           onChange={(e) => setBody(e.target.value)}
           rows={2}
           placeholder="따뜻한 한마디나 질문을 남겨주세요"
-          className="w-full resize-none rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-brand-500"
+          className="w-full resize-none rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-ink"
         />
         <div className="flex justify-between text-xs">
-          <span className="text-rose-500">{error}</span>
-          <span className={body.length > COMMENT_MAX ? 'text-rose-500' : 'text-muted'}>
+          <span className="text-danger">{error}</span>
+          <span className={body.length > COMMENT_MAX ? 'text-danger' : 'text-muted'}>
             {body.length} / {COMMENT_MAX}
           </span>
         </div>
@@ -132,7 +132,7 @@ function CommentForm({ onSubmit }: { onSubmit: (body: string) => Promise<void> }
       <button
         type="submit"
         disabled={!valid || busy}
-        className="mb-5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+        className="mb-5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper hover:opacity-85 disabled:opacity-40"
       >
         등록
       </button>

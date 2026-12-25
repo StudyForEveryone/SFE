@@ -70,7 +70,7 @@ export function LoginForm({
           !devLoginEnabled && <p className="text-sm text-muted">로그인을 준비하고 있어요. 조금만 기다려 주세요!</p>
         )}
         {busy && <p className="text-center text-sm text-muted">들어가는 중…</p>}
-        {error && <p className="text-center text-sm text-rose-500">{error}</p>}
+        {error && <p className="text-center text-sm text-danger">{error}</p>}
       </div>
 
       {devLoginEnabled && (
@@ -88,12 +88,12 @@ export function LoginForm({
               onChange={(e) => setHandle(e.target.value)}
               placeholder="예: goh3_kim"
               autoComplete="username"
-              className="w-full rounded-xl border border-line px-4 py-3 text-[15px] outline-none focus:border-brand-500"
+              className="w-full rounded-xl border border-line px-4 py-3 text-[15px] outline-none focus:border-ink"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-brand-500 py-3 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
+              className="w-full rounded-xl bg-ink py-3 text-sm font-semibold text-paper hover:opacity-85 disabled:opacity-60"
             >
               시작하기
             </button>
