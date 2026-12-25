@@ -88,12 +88,12 @@ export function LoginForm({
               onChange={(e) => setHandle(e.target.value)}
               placeholder="예: goh3_kim"
               autoComplete="username"
-              className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-[15px] outline-none focus:border-ink"
+              className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-3 text-[15px] outline-none focus:shadow-sticker"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-ink py-3 text-sm font-semibold text-paper hover:opacity-85 disabled:opacity-60"
+              className="w-full rounded-full bg-ink py-3 text-sm font-extrabold text-paper hover:opacity-85 disabled:opacity-60"
             >
               시작하기
             </button>

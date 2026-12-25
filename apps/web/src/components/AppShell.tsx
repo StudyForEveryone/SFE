@@ -19,8 +19,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Link
         href={href}
         aria-current={active ? 'page' : undefined}
-        className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${
-          active ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
+        className={`rounded-full px-3 py-1.5 text-sm font-extrabold transition ${
+          active ? 'bg-ink text-paper' : 'text-muted hover:text-ink'
         }`}
       >
         {label}
@@ -29,9 +29,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
   return (
     <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col">
-      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-paper/85 px-4 backdrop-blur">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-ink">
-          SFE
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b-2 border-ink bg-canvas/90 px-4 backdrop-blur">
+        <Link href="/" aria-label="SFE 홈" className="text-2xl font-black tracking-[-0.06em] text-ink">
+          sfe<span className="text-accent">*</span>
         </Link>
         {/* 넓은 화면에서는 하단 메뉴가 숨겨지므로 위쪽에 메뉴를 둔다. */}
         <nav aria-label="주요 메뉴" className="hidden items-center gap-1 sm:flex">
@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {me && <NotificationBell />}
           <Link
             href="/write"
-            className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper hover:opacity-85 sm:flex"
+            className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-sm font-extrabold text-paper hover:opacity-85 sm:flex"
           >
             <PenIcon width={16} height={16} /> 글쓰기
           </Link>
@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Avatar handle={me.handle} name={me.displayName} size={32} />
             </Link>
           ) : (
-            <Link href="/login" className="rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-surface">
+            <Link href="/login" className="rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-extrabold hover:bg-surface">
               로그인
             </Link>
           )}

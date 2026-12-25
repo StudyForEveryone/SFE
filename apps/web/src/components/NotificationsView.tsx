@@ -46,7 +46,7 @@ export function NotificationsView({ viewerId }: { viewerId: string }) {
 
   return (
     <>
-      <h1 className="px-4 pt-4 pb-1 text-lg font-bold">알림</h1>
+      <h1 className="px-4 pt-4 pb-1 text-2xl font-black tracking-tight">알림</h1>
       <div className="px-3 py-3 sm:px-4">
         {q.isPending ? (
           <p className="p-10 text-center text-sm text-muted">불러오는 중…</p>

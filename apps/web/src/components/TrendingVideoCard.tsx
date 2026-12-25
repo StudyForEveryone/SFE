@@ -41,9 +41,9 @@ export function TrendingVideoCard({
         </button>
       )}
       <div className="mt-2 flex items-start gap-2 px-2 pb-1">
-        <span className="mt-0.5 w-6 shrink-0 text-center text-sm font-bold text-ink">{video.rank}</span>
+        <span className="w-7 shrink-0 text-center text-xl leading-none font-black text-ink">{video.rank}</span>
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{video.title}</h3>
+          <h3 className="line-clamp-2 text-[15px] leading-snug font-extrabold">{video.title}</h3>
           <p className="mt-0.5 text-xs text-muted">
             <span>{video.channelTitle}</span> · 조회수 {formatCount(video.viewCount)}회 ·{' '}
             <time dateTime={video.publishedAt} suppressHydrationWarning>

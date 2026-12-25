@@ -14,7 +14,7 @@ export default function WritePage() {
 
   return (
     <>
-      <h1 className="border-b border-line px-4 py-3 text-lg font-bold">글쓰기</h1>
+      <h1 className="px-4 pt-4 pb-1 text-2xl font-black tracking-tight">글쓰기</h1>
       <Composer
         onSubmit={async (input) => {
           await api.createPost(input);

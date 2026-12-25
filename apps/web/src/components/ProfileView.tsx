@@ -25,7 +25,7 @@ export function ProfileView({ profile }: { profile: ProfileDto }) {
           <Avatar handle={shown.handle} name={shown.displayName} size={64} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <h1 className="truncate text-xl font-bold">{shown.displayName}</h1>
+              <h1 className="truncate text-2xl font-black tracking-tight">{shown.displayName}</h1>
               <RoleBadge role={shown.role} />
             </div>
             <p className="text-sm text-muted">@{shown.handle}</p>
@@ -85,7 +85,7 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         value={displayName}
         maxLength={30}
         onChange={(e) => setDisplayName(e.target.value)}
-        className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink"
+        className="w-full rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
       />
       <textarea
         aria-label="소개"
@@ -94,11 +94,11 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         rows={3}
         onChange={(e) => setBio(e.target.value)}
         placeholder="나를 한 줄로 소개해 주세요"
-        className="w-full resize-none rounded-xl border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink"
+        className="w-full resize-none rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
       />
       {error && <p className="text-sm text-danger">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" className="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-paper hover:opacity-85">
+        <button type="submit" className="rounded-full bg-ink px-4 py-1.5 text-sm font-extrabold text-paper hover:opacity-85">
           저장
         </button>
         <button type="button" onClick={onDone} className="rounded-full px-4 py-1.5 text-sm text-muted hover:bg-surface">
