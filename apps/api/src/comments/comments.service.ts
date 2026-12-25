@@ -6,10 +6,10 @@ import { afterCursor, toPage } from '../posts/cursor';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PostsService } from '../posts/posts.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { toAuthor } from '../users/user.mapper';
+import { authorSelect as authorFields, toAuthor } from '../users/user.mapper';
 
 const COMMENT_PAGE = 50;
-const authorSelect = { select: { handle: true, displayName: true, role: true } } as const;
+const authorSelect = { select: authorFields } as const;
 
 @Injectable()
 export class CommentsService {

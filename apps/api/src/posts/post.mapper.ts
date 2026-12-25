@@ -1,9 +1,9 @@
-import type { Post, User } from '@prisma/client';
+import type { Post } from '@prisma/client';
 import type { PostDto } from '@sfe/shared';
-import { toAuthor } from '../users/user.mapper';
+import { authorSelect, toAuthor, type AuthorRow } from '../users/user.mapper';
 
 export type PostRow = Post & {
-  author: Pick<User, 'handle' | 'displayName' | 'role'>;
+  author: AuthorRow;
   likes?: { userId: string }[];
   bookmarks?: { userId: string }[];
 };
@@ -17,6 +17,7 @@ export const toPostDto = (p: PostRow): PostDto => ({
   commentCount: p.commentCount,
   likedByMe: (p.likes?.length ?? 0) > 0,
   bookmarkedByMe: (p.bookmarks?.length ?? 0) > 0,
+  inBattle: p.battleTopicId !== null,
   createdAt: p.createdAt.toISOString(),
 });
 
@@ -24,7 +25,7 @@ export const toPostDto = (p: PostRow): PostDto => ({
 export function postInclude(viewerId?: string) {
   const mine = viewerId ? { where: { userId: viewerId }, select: { userId: true } } : false;
   return {
-    author: { select: { handle: true, displayName: true, role: true } },
+    author: { select: authorSelect },
     likes: mine,
     bookmarks: mine,
   } as const;

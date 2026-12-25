@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { PrismaService } from '../src/prisma/prisma.service';
-import { CRON_TOKEN_VERIFIER, type CronTokenVerifier } from '../src/trending/cron.guard';
+import { CRON_TOKEN_VERIFIER, type CronTokenVerifier } from '../src/cron/cron.guard';
 import { TrendingService } from '../src/trending/trending.service';
 import { YOUTUBE_CLIENT, type YoutubeClient, type YoutubeVideo } from '../src/trending/youtube.client';
 import { createTestApp, login, resetDb } from './helpers';
