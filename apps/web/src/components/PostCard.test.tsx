@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PostCard } from './PostCard';
 
+const push = vi.fn();
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
+
 const post = (over: Partial<PostDto> = {}): PostDto => ({
   id: 'p1',
   body: '6모 국어 3등급→1등급,\n바꾼 건 딱 하나',
@@ -84,5 +87,32 @@ describe('PostCard', () => {
     );
     const iframe = document.querySelector('iframe');
     expect(iframe?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+  });
+});
+
+describe('PostCard as a floating card', () => {
+  it('opens the post when the card itself is clicked', async () => {
+    push.mockClear();
+    render(<PostCard post={post()} authed={false} onRequireLogin={noop} onToggleLike={noop} onToggleBookmark={noop} />);
+    await userEvent.click(screen.getByRole('article'));
+    expect(push).toHaveBeenCalledWith('/posts/p1');
+  });
+
+  it('does not open the post when a button inside the card is clicked', async () => {
+    push.mockClear();
+    const onToggleLike = vi.fn();
+    render(<PostCard post={post()} authed onRequireLogin={noop} onToggleLike={onToggleLike} onToggleBookmark={noop} />);
+    await userEvent.click(screen.getByRole('button', { name: '좋아요' }));
+    expect(onToggleLike).toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it('is not clickable on the post detail page', async () => {
+    push.mockClear();
+    render(
+      <PostCard post={post()} authed={false} onRequireLogin={noop} onToggleLike={noop} onToggleBookmark={noop} linkBody={false} />,
+    );
+    await userEvent.click(screen.getByRole('article'));
+    expect(push).not.toHaveBeenCalled();
   });
 });

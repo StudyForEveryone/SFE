@@ -5,6 +5,7 @@ import { useInfiniteQuery, type QueryKey } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePostActions } from '@/lib/use-post-actions';
+import { card, cardList } from '@/lib/card';
 import { PostCard } from './PostCard';
 
 export interface FeedProps {
@@ -57,7 +58,7 @@ export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }
   if (posts.length === 0) return <div className="p-10 text-center text-sm text-muted">{empty ?? '아직 글이 없어요.'}</div>;
 
   return (
-    <div>
+    <div className={cardList}>
       {posts.map((post) => (
         <PostCard
           key={post.id}
@@ -70,7 +71,7 @@ export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }
         />
       ))}
       <div ref={sentinel} />
-      {isFetchingNextPage && <FeedSkeleton count={1} />}
+      {isFetchingNextPage && <FeedSkeleton count={1} nested />}
       {!hasNextPage && posts.length > 5 && (
         <p className="py-8 text-center text-xs text-muted">여기까지 다 봤어요 👀</p>
       )}
@@ -78,11 +79,11 @@ export function Feed({ queryKey, fetchPage, initialPage, empty, enabled = true }
   );
 }
 
-export function FeedSkeleton({ count = 3 }: { count?: number }) {
+export function FeedSkeleton({ count = 3, nested = false }: { count?: number; nested?: boolean }) {
   return (
-    <div aria-busy="true" aria-label="불러오는 중">
+    <div aria-busy="true" aria-label="불러오는 중" className={nested ? 'flex flex-col gap-3' : cardList}>
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="flex animate-pulse gap-3 border-b border-line px-4 py-4">
+        <div key={i} className={`flex animate-pulse gap-3 p-4 ${card}`}>
           <div className="h-10 w-10 rounded-full bg-surface" />
           <div className="flex-1 space-y-2 py-1">
             <div className="h-3 w-1/3 rounded bg-surface" />

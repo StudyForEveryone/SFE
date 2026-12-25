@@ -88,7 +88,7 @@ export function LoginForm({
               onChange={(e) => setHandle(e.target.value)}
               placeholder="예: goh3_kim"
               autoComplete="username"
-              className="w-full rounded-xl border border-line px-4 py-3 text-[15px] outline-none focus:border-ink"
+              className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-[15px] outline-none focus:border-ink"
             />
             <button
               type="submit"

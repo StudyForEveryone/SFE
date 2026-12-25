@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   };
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col border-line bg-paper sm:border-x">
+    <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col">
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-paper/85 px-4 backdrop-blur">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-ink">
           SFE
