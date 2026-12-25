@@ -1,7 +1,9 @@
-import { Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
+import { MarkNotificationsReadInput } from '@sfe/shared';
 import { SkipThrottle } from '@nestjs/throttler';
 import { JwtGuard } from '../auth/jwt.guard';
 import { CurrentUser, type AuthUser } from '../common/current-user.decorator';
+import { ZodPipe } from '../common/zod.pipe';
 import { NotificationsService } from './notifications.service';
 
 @Controller('notifications')
@@ -23,7 +25,7 @@ export class NotificationsController {
 
   @Post('read')
   @HttpCode(204)
-  markRead(@CurrentUser() user: AuthUser) {
-    return this.notifications.markAllRead(user.id);
+  markRead(@Body(new ZodPipe(MarkNotificationsReadInput)) body: MarkNotificationsReadInput, @CurrentUser() user: AuthUser) {
+    return this.notifications.markReadUpTo(user.id, new Date(body.before));
   }
 }

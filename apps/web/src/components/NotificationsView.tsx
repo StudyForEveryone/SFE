@@ -20,16 +20,29 @@ function message(n: NotificationDto): string {
 
 export function NotificationsView({ viewerId }: { viewerId: string }) {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: notificationKeys.list(viewerId), queryFn: () => api.getNotifications() });
+  // 캐시된 목록을 읽음 처리하지 않도록 열 때마다 새로 받는다.
+  const q = useQuery({
+    queryKey: notificationKeys.list(viewerId),
+    queryFn: () => api.getNotifications(),
+    refetchOnMount: 'always',
+  });
 
-  // 목록을 보여준 뒤 한 번 전부 읽음 처리. 화면의 '새 알림' 점은 이번에 본 것까지 그대로 둔다.
+  // 새로 받은 목록을 보여준 뒤 한 번, 그 목록의 가장 최신 알림까지만 읽음 처리.
+  // 화면의 '새 알림' 표시는 이번에 본 것까지 그대로 두고, 배지 숫자는 서버에서 다시 센다.
   const marked = useRef(false);
-  const hasItems = !!q.data && q.data.items.length > 0;
+  const fresh = q.isFetchedAfterMount && !q.isFetching;
+  const newest = q.data?.items[0]?.createdAt;
   useEffect(() => {
-    if (!hasItems || marked.current) return;
+    if (!fresh || !newest || marked.current) return;
     marked.current = true;
-    void api.markNotificationsRead().then(() => qc.setQueryData(notificationKeys.unread(viewerId), { count: 0 }));
-  }, [hasItems, qc, viewerId]);
+    api
+      .markNotificationsRead(newest)
+      .then(() => qc.invalidateQueries({ queryKey: notificationKeys.unread(viewerId) }))
+      .catch(() => {
+        // 실패하면 다음에 열 때 다시 시도한다.
+        marked.current = false;
+      });
+  }, [fresh, newest, qc, viewerId]);
 
   return (
     <>
@@ -68,7 +81,7 @@ export function NotificationsView({ viewerId }: { viewerId: string }) {
                     </span>
                   </span>
                   {n.unread && (
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-ink">
                       <span className="sr-only">새 알림</span>
                     </span>
                   )}

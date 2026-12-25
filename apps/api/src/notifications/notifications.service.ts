@@ -100,7 +100,11 @@ export class NotificationsService {
     return { count };
   }
 
-  async markAllRead(userId: string, now = new Date()): Promise<void> {
-    await this.prisma.notification.updateMany({ where: { recipientId: userId, readAt: null }, data: { readAt: now } });
+  /** 사용자가 본 시점(before)까지만 읽음. 그 사이에 온 알림은 안 읽음으로 남긴다. */
+  async markReadUpTo(userId: string, before: Date, now = new Date()): Promise<void> {
+    await this.prisma.notification.updateMany({
+      where: { recipientId: userId, readAt: null, createdAt: { lte: before } },
+      data: { readAt: now },
+    });
   }
 }

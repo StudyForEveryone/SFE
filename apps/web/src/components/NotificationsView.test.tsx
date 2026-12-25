@@ -64,10 +64,26 @@ describe('NotificationsView', () => {
     expect(screen.getAllByText('새 알림')).toHaveLength(1);
   });
 
-  it('marks everything read once the list has loaded', async () => {
+  it('marks read up to the newest notification it showed', async () => {
     api.getNotifications.mockResolvedValue(sample);
     renderView();
     await waitFor(() => expect(api.markNotificationsRead).toHaveBeenCalledTimes(1));
+    expect(api.markNotificationsRead).toHaveBeenCalledWith(sample.items[0].createdAt);
+  });
+
+  it('waits for fresh data instead of marking a cached list read', async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 30_000 } } });
+    const stale = { items: [{ ...sample.items[1], createdAt: '2026-12-01T00:00:00.000Z' }] };
+    qc.setQueryData(['notifications', 'list', 'u1'], stale);
+    const fresh = { items: [{ ...sample.items[0], createdAt: '2026-12-25T09:00:00.000Z' }, ...stale.items] };
+    api.getNotifications.mockResolvedValue(fresh);
+    render(
+      <QueryClientProvider client={qc}>
+        <NotificationsView viewerId="u1" />
+      </QueryClientProvider>,
+    );
+    await waitFor(() => expect(api.markNotificationsRead).toHaveBeenCalledTimes(1));
+    expect(api.markNotificationsRead).toHaveBeenCalledWith('2026-12-25T09:00:00.000Z');
   });
 
   it('shows an empty state and does not call mark-read', async () => {

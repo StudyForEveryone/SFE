@@ -42,7 +42,7 @@ describe('notifications (e2e)', () => {
   it('requires login', async () => {
     await http().get('/api/v1/notifications').expect(401);
     await http().get('/api/v1/notifications/unread-count').expect(401);
-    await http().post('/api/v1/notifications/read').expect(401);
+    await http().post('/api/v1/notifications/read').send({ before: new Date().toISOString() }).expect(401);
   });
 
   it('groups likes per post, newest liker first, with the post first line', async () => {
@@ -109,9 +109,28 @@ describe('notifications (e2e)', () => {
     expect(await unread(fanB.token)).toBe(0);
   });
 
+  const markRead = (before: string) =>
+    http().post('/api/v1/notifications/read').set(auth(author.token)).send({ before }).expect(204);
+
+  it('mark read needs the cutoff the user saw', async () => {
+    await http().post('/api/v1/notifications/read').set(auth(author.token)).send({}).expect(400);
+  });
+
+  it('mark read only covers what the user saw (up to the cutoff)', async () => {
+    await like(fanA.token);
+    const seen = await list();
+    await comment(fanB.token, '보기 전에 온 댓글');
+    await markRead(seen[0].createdAt);
+    expect(await unread()).toBe(1);
+    expect((await list()).map((n: { type: string; unread: boolean }) => [n.type, n.unread])).toEqual([
+      ['COMMENT', true],
+      ['LIKE', false],
+    ]);
+  });
+
   it('mark read: counts only notifications that arrive afterwards', async () => {
     await like(fanA.token);
-    await http().post('/api/v1/notifications/read').set(auth(author.token)).expect(204);
+    await markRead((await list())[0].createdAt);
     expect(await unread()).toBe(0);
     expect((await list())[0].unread).toBe(false);
     await comment(fanB.token, '새 댓글');

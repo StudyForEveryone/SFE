@@ -1,4 +1,9 @@
+import { z } from 'zod';
 import type { AuthorDto } from './user.js';
+
+/** 읽음 처리: 사용자가 실제로 본 가장 최신 알림 시각까지만. 그 뒤에 온 알림은 안 읽음으로 남는다. */
+export const MarkNotificationsReadInput = z.object({ before: z.iso.datetime() });
+export type MarkNotificationsReadInput = z.infer<typeof MarkNotificationsReadInput>;
 
 export type NotificationType = 'LIKE' | 'COMMENT';
 

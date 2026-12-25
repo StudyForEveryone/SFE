@@ -95,7 +95,7 @@ export function createApiClient(opts: ApiClientOptions) {
     unhideTrendingVideo: (youtubeId: string) => request<void>('DELETE', `/trending/videos/${enc(youtubeId)}/hidden`),
     getNotifications: () => request<NotificationsDto>('GET', '/notifications'),
     getUnreadNotificationCount: () => request<UnreadCountDto>('GET', '/notifications/unread-count'),
-    markNotificationsRead: () => request<void>('POST', '/notifications/read'),
+    markNotificationsRead: (before: string) => request<void>('POST', '/notifications/read', { before }),
   };
 }
 
