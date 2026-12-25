@@ -28,11 +28,13 @@ model User {
   providerId  String
   createdAt   DateTime         @default(now())
 
-  posts         Post[]
-  comments      Comment[]
-  likes         Like[]
-  bookmarks     Bookmark[]
-  refreshTokens RefreshToken[]
+  posts              Post[]
+  comments           Comment[]
+  likes              Like[]
+  bookmarks          Bookmark[]
+  refreshTokens      RefreshToken[]
+  notifications      Notification[] @relation("NotificationRecipient")
+  actedNotifications Notification[] @relation("NotificationActor")
 
   @@unique([provider, providerId])
 }
@@ -47,10 +49,11 @@ model Post {
   createdAt    DateTime  @default(now())
   deletedAt    DateTime?
 
-  author    User       @relation(fields: [authorId], references: [id])
-  comments  Comment[]
-  likes     Like[]
-  bookmarks Bookmark[]
+  author        User           @relation(fields: [authorId], references: [id])
+  comments      Comment[]
+  likes         Like[]
+  bookmarks     Bookmark[]
+  notifications Notification[]
 
   @@index([createdAt(sort: Desc), id(sort: Desc)])
   @@index([authorId, createdAt(sort: Desc)])
@@ -64,8 +67,9 @@ model Comment {
   createdAt DateTime  @default(now())
   deletedAt DateTime?
 
-  post   Post @relation(fields: [postId], references: [id])
-  author User @relation(fields: [authorId], references: [id])
+  post         Post          @relation(fields: [postId], references: [id])
+  author       User          @relation(fields: [authorId], references: [id])
+  notification Notification?
 
   @@index([postId, createdAt])
 }
@@ -130,4 +134,29 @@ model TrendingVideo {
 model HiddenTrendingVideo {
   youtubeId String   @id
   hiddenAt  DateTime @default(now())
+}
+
+enum NotificationType {
+  LIKE
+  COMMENT
+}
+
+/// 내 글에 달린 좋아요·댓글. 좋아요는 (actor, post)당 최대 1개(취소하면 삭제), 댓글은 댓글당 1개.
+model Notification {
+  id          String           @id @default(cuid())
+  recipientId String
+  actorId     String
+  type        NotificationType
+  postId      String
+  commentId   String?          @unique
+  createdAt   DateTime         @default(now())
+  readAt      DateTime?
+
+  recipient User     @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  actor     User     @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment   Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([recipientId, createdAt(sort: Desc)])
+  @@index([type, actorId, postId])
 }

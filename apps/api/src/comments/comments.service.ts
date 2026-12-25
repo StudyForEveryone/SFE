@@ -3,6 +3,7 @@ import type { CommentDto, CreateCommentInput, Page } from '@sfe/shared';
 import type { AuthUser } from '../common/current-user.decorator';
 import { forbidden, notFound } from '../common/errors';
 import { afterCursor, toPage } from '../posts/cursor';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PostsService } from '../posts/posts.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { toAuthor } from '../users/user.mapper';
@@ -15,6 +16,7 @@ export class CommentsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly posts: PostsService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async list(postId: string, cursor?: string): Promise<Page<CommentDto>> {
@@ -36,13 +38,15 @@ export class CommentsService {
 
   async create(postId: string, authorId: string, input: CreateCommentInput): Promise<CommentDto> {
     await this.posts.assertExists(postId);
-    const [c] = await this.prisma.$transaction([
-      this.prisma.comment.create({
+    const c = await this.prisma.$transaction(async (tx) => {
+      const created = await tx.comment.create({
         data: { postId, authorId, body: input.body },
         include: { author: authorSelect },
-      }),
-      this.prisma.post.update({ where: { id: postId }, data: { commentCount: { increment: 1 } } }),
-    ]);
+      });
+      await tx.post.update({ where: { id: postId }, data: { commentCount: { increment: 1 } } });
+      await this.notifications.onComment(tx, authorId, postId, created.id);
+      return created;
+    });
     return { id: c.id, postId: c.postId, body: c.body, author: toAuthor(c.author), createdAt: c.createdAt.toISOString() };
   }
 
