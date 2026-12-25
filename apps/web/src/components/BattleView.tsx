@@ -65,7 +65,8 @@ export function BattleView({ initial }: { initial?: CurrentBattleDto }) {
               ranked
               queryKey={battlePostKeys.entries(data.topic.id, viewer)}
               fetchPage={async () => ({ items: (await api.getCurrentBattle()).entries, nextCursor: null })}
-              initialPage={{ items: data.entries, nextCursor: null }}
+              // 서버가 그린 목록은 비로그인 기준이라, 로그인했으면 내 좋아요가 담긴 목록을 새로 받는다.
+              initialPage={viewer === 'anon' ? { items: data.entries, nextCursor: null } : undefined}
               empty="아직 참가작이 없어요. 첫 드립의 주인공이 되어 보세요!"
             />
           </div>

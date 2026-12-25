@@ -75,6 +75,30 @@ describe('BattleView', () => {
     await waitFor(() => expect(api.createBattleEntry).toHaveBeenCalledWith({ body: '눈은 떴는데 영혼은 침대' }));
   });
 
+  it('shows my own likes on the ranking after logging in, not the guest snapshot', async () => {
+    auth.me = { id: 'u1', role: 'USER' };
+    const entry = {
+      id: 'p1',
+      body: '눈은 떴는데 영혼은 침대',
+      youtubeUrl: null,
+      author: { handle: 'yeon', displayName: '연', role: 'USER' as const, crowned: false },
+      likeCount: 1,
+      commentCount: 0,
+      likedByMe: false,
+      bookmarkedByMe: false,
+      inBattle: true,
+      createdAt: new Date().toISOString(),
+    };
+    const guest = withTopic({ entries: [entry] });
+    api.getCurrentBattle.mockResolvedValue({ ...guest, entries: [{ ...entry, likedByMe: true }] });
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 30_000 } } })}>
+        <BattleView initial={guest} />
+      </QueryClientProvider>,
+    );
+    await waitFor(() => expect(screen.getByRole('button', { name: '좋아요 취소' })).toHaveAttribute('aria-pressed', 'true'));
+  });
+
   it('closes the entry box after three entries', () => {
     auth.me = { id: 'u1', role: 'USER' };
     renderView(withTopic({ myEntryCount: 3 }));

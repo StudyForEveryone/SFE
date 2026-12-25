@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { BattlesService, closeLockKey } from '../src/battles/battles.service';
 import { BATTLE_CLOCK, type Clock } from '../src/battles/clock';
 import { CRON_TOKEN_VERIFIER, type CronTokenVerifier } from '../src/cron/cron.guard';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -130,6 +131,22 @@ describe('weekly meme battle (e2e)', () => {
       await enter(userB.token, '늦음').expect(404);
     });
 
+    it('holds the 3-entry limit when entries arrive at the same time', async () => {
+      await createTopic().expect(201);
+      const results = await Promise.all([1, 2, 3, 4, 5].map((n) => enter(userA.token, `동시 드립 ${n}`)));
+      expect(results.filter((r) => r.status === 201)).toHaveLength(3);
+      expect(results.filter((r) => r.status === 400)).toHaveLength(2);
+    });
+
+    it('gives 3 fresh entries in the next week’s battle', async () => {
+      await createTopic().expect(201);
+      await createTopic('2027-01-04').expect(201);
+      for (const n of [1, 2, 3]) await enter(userA.token, `이번 주 ${n}`).expect(201);
+      clock.current = kst('2027-01-05T09:00:00');
+      for (const n of [1, 2, 3]) await enter(userA.token, `다음 주 ${n}`).expect(201);
+      expect((await current(userA.token)).body.myEntryCount).toBe(3);
+    });
+
     it('rejects entries over 100 characters', async () => {
       await createTopic().expect(201);
       await enter(userA.token, '가'.repeat(101)).expect(400);
@@ -145,6 +162,55 @@ describe('weekly meme battle (e2e)', () => {
       clock.current = kst('2027-01-04T00:05:00');
       return { a, b };
     }
+
+    it('ignores likes that arrive after the deadline when picking the winner', async () => {
+      const { a, b } = await playWeek(); // a: 마감 전 좋아요 1
+      await like(userA.token, b.id);
+      await like(admin.token, b.id); // b: 좋아요 2, 하지만 둘 다 마감 뒤
+      await app
+        .get(PrismaService)
+        .like.updateMany({ where: { postId: b.id }, data: { createdAt: kst('2027-01-04T00:01:00') } });
+      await close().expect(200);
+      expect((await current()).body.lastWinner.post.id).toBe(a.id);
+    });
+
+    it('still answers the battle screen when closing fails', async () => {
+      await playWeek();
+      const svc = app.get(BattlesService);
+      const spy = jest.spyOn(svc, 'closeDue').mockRejectedValueOnce(new Error('db busy'));
+      const res = await current();
+      expect(res.body.topic).toBeNull();
+      spy.mockRestore();
+    });
+
+    it('does not wait for a close that another request is already running', async () => {
+      await createTopic().expect(201);
+      const topicId = (await app.get(PrismaService).battleTopic.findFirstOrThrow()).id;
+      clock.current = kst('2027-01-04T00:05:00');
+      let release!: () => void;
+      const held = new Promise<void>((r) => (release = r));
+      let locked!: () => void;
+      const isLocked = new Promise<void>((r) => (locked = r));
+      const holder = app.get(PrismaService).$transaction(
+        async (tx) => {
+          // 다른 마감 요청이 하는 일 그대로: 잠금을 잡고 주제 행을 선점한 채로 오래 걸린다.
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${closeLockKey(topicId)}, 0))`;
+          await tx.battleTopic.update({ where: { id: topicId }, data: { title: '월요일 아침 9시의 나' } });
+          locked();
+          await held;
+        },
+        { timeout: 15_000 },
+      );
+      await isLocked;
+      const started = Date.now();
+      const res = await current().catch((e) => e);
+      release();
+      expect(Date.now() - started).toBeLessThan(1500);
+      expect(res.status).toBe(200);
+      await holder;
+      await close().expect(200);
+      expect((await app.get(PrismaService).battleTopic.findUniqueOrThrow({ where: { id: topicId } })).closedAt).not.toBeNull();
+    });
 
     it('refuses the close endpoint without the scheduler token', async () => {
       await close('bad').expect(404);

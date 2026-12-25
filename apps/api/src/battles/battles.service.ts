@@ -22,6 +22,9 @@ const CROWN_MS = WEEK_MS;
 /** 1등 = 좋아요 최다, 동점이면 먼저 올린 글. */
 const rankOrder: Prisma.PostOrderByWithRelationInput[] = [{ likeCount: 'desc' }, { createdAt: 'asc' }, { id: 'asc' }];
 
+/** 마감 작업을 한 번에 한 요청만 하도록 잡는 잠금 이름. */
+export const closeLockKey = (topicId: string) => `battle-close:${topicId}`;
+
 type TopicWithCount = BattleTopic & { _count: { entries: number } };
 const withCount = { _count: { select: { entries: { where: { deletedAt: null } } } } } as const;
 
@@ -95,7 +98,8 @@ export class BattlesService {
   async current(viewerId?: string): Promise<CurrentBattleDto> {
     const now = this.clock.now();
     // 스케줄러가 실패해도 결과가 나오도록, 조회할 때 지난 주제를 마감한다.
-    await this.closeDue();
+    // 마감이 실패하거나 다른 요청이 마감 중이어도 화면은 떠야 한다.
+    await this.closeDue().catch((err: unknown) => this.log.warn(`lazy close failed: ${String(err)}`));
     const [topic, lastWinner] = await Promise.all([this.findCurrent(now), this.lastWinner(viewerId)]);
     if (!topic) return { topic: null, entries: [], myEntryCount: 0, lastWinner };
     const [rows, myEntryCount] = await Promise.all([
@@ -157,19 +161,28 @@ export class BattlesService {
     const now = this.clock.now();
     const due = await this.prisma.battleTopic.findMany({
       where: { closedAt: null, endsAt: { lte: now } },
+      orderBy: { endsAt: 'asc' },
       select: { id: true },
     });
     let closed = 0;
     for (const { id } of due) {
       const done = await this.prisma.$transaction(async (tx) => {
+        // 이미 누가 마감 중이면 기다리지 않고 넘어간다 (그쪽이 끝낸다).
+        const [{ locked }] = await tx.$queryRaw<{ locked: boolean }[]>`
+          SELECT pg_try_advisory_xact_lock(hashtextextended(${closeLockKey(id)}, 0)) AS locked`;
+        if (!locked) return false;
         const { count } = await tx.battleTopic.updateMany({ where: { id, closedAt: null }, data: { closedAt: now } });
         if (!count) return false;
         const topic = await tx.battleTopic.findUniqueOrThrow({ where: { id } });
-        const winner = await tx.post.findFirst({
-          where: { battleTopicId: id, deletedAt: null },
-          orderBy: rankOrder,
-          select: { id: true, authorId: true },
-        });
+        // 마감 시각 전에 눌린 좋아요만 센다. 동점이면 먼저 올린 글.
+        const [winner] = await tx.$queryRaw<{ id: string; authorId: string }[]>`
+          SELECT p.id, p."authorId"
+          FROM "Post" p
+          LEFT JOIN "Like" l ON l."postId" = p.id AND l."createdAt" < ${topic.endsAt}
+          WHERE p."battleTopicId" = ${id} AND p."deletedAt" IS NULL
+          GROUP BY p.id
+          ORDER BY COUNT(l."postId") DESC, p."createdAt" ASC, p.id ASC
+          LIMIT 1`;
         if (!winner) return true;
         await tx.battleTopic.update({ where: { id }, data: { winnerPostId: winner.id } });
         await tx.user.update({
