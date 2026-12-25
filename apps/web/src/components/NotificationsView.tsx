@@ -12,6 +12,10 @@ import { ChatIcon, HeartIcon } from './icons';
 
 function message(n: NotificationDto): string {
   if (n.type === 'COMMENT') return `${n.actor.displayName}님이 댓글을 남겼어요: ${n.commentExcerpt}`;
+  if (n.type === 'BATTLE_RESULT')
+    return n.won
+      ? `👑 '${n.topicTitle}' 밈 배틀에서 우승했어요!`
+      : `'${n.topicTitle}' 밈 배틀 결과: ${n.winner.displayName}님이 우승했어요 👑`;
   const first = n.actors[0]?.displayName ?? '누군가';
   return n.actorCount > 1
     ? `${first}님 외 ${n.actorCount - 1}명이 회원님 글을 좋아해요`
@@ -67,7 +71,13 @@ export function NotificationsView({ viewerId }: { viewerId: string }) {
               <li key={n.id}>
                 <Link href={`/posts/${n.post.id}`} className="flex gap-3 px-4 py-3.5 transition hover:bg-surface">
                   <span className="mt-0.5 shrink-0 text-accent">
-                    {n.type === 'LIKE' ? <HeartIcon filled width={18} height={18} /> : <ChatIcon width={18} height={18} />}
+                    {n.type === 'LIKE' ? (
+                      <HeartIcon filled width={18} height={18} />
+                    ) : n.type === 'BATTLE_RESULT' ? (
+                      <span aria-hidden className="text-[16px] leading-none">⚔️</span>
+                    ) : (
+                      <ChatIcon width={18} height={18} />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className={`block text-[14px] leading-snug break-words ${n.unread ? 'font-semibold' : ''}`}>

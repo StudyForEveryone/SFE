@@ -7,7 +7,7 @@ import { NotificationsView } from './NotificationsView';
 const api = vi.hoisted(() => ({ getNotifications: vi.fn(), markNotificationsRead: vi.fn() }));
 vi.mock('@/lib/api', () => ({ api }));
 
-const author = (handle: string, displayName: string) => ({ handle, displayName, role: 'USER' as const });
+const author = (handle: string, displayName: string) => ({ handle, displayName, role: 'USER' as const, crowned: false });
 const sample: NotificationsDto = {
   items: [
     {
@@ -91,5 +91,35 @@ describe('NotificationsView', () => {
     renderView();
     expect(await screen.findByText(/아직 알림이 없어요/)).toBeInTheDocument();
     expect(api.markNotificationsRead).not.toHaveBeenCalled();
+  });
+
+  it('announces battle results, with a winner-specific line', async () => {
+    api.getNotifications.mockResolvedValue({
+      items: [
+        {
+          type: 'BATTLE_RESULT',
+          id: 'b1',
+          post: { id: 'p9', excerpt: '알람 5개 맞췄는데' },
+          topicTitle: '월요일 아침 9시의 나',
+          winner: author('yeon', '연'),
+          won: false,
+          createdAt: new Date().toISOString(),
+          unread: true,
+        },
+        {
+          type: 'BATTLE_RESULT',
+          id: 'b2',
+          post: { id: 'p8', excerpt: '내 드립' },
+          topicTitle: '지난 주제',
+          winner: author('me', '나'),
+          won: true,
+          createdAt: new Date().toISOString(),
+          unread: false,
+        },
+      ],
+    });
+    renderView();
+    expect(await screen.findByText("'월요일 아침 9시의 나' 밈 배틀 결과: 연님이 우승했어요 👑")).toBeInTheDocument();
+    expect(screen.getByText("👑 '지난 주제' 밈 배틀에서 우승했어요!")).toBeInTheDocument();
   });
 });
