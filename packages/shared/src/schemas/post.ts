@@ -33,5 +33,7 @@ export interface PostDto {
   commentCount: number;
   likedByMe: boolean;
   bookmarkedByMe: boolean;
+  /** 주간 밈 배틀 참가작 */
+  inBattle: boolean;
   createdAt: string;
 }

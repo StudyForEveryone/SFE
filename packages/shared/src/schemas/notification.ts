@@ -5,7 +5,7 @@ import type { AuthorDto } from './user.js';
 export const MarkNotificationsReadInput = z.object({ before: z.iso.datetime() });
 export type MarkNotificationsReadInput = z.infer<typeof MarkNotificationsReadInput>;
 
-export type NotificationType = 'LIKE' | 'COMMENT';
+export type NotificationType = 'LIKE' | 'COMMENT' | 'BATTLE_RESULT';
 
 /** 알림이 가리키는 글: 첫 줄만 짧게. */
 export interface NotificationPostDto {
@@ -35,7 +35,20 @@ export interface CommentNotificationDto {
   unread: boolean;
 }
 
-export type NotificationDto = LikeNotificationDto | CommentNotificationDto;
+/** 참가한 밈 배틀의 결과. post는 우승 글. */
+export interface BattleResultNotificationDto {
+  type: 'BATTLE_RESULT';
+  id: string;
+  post: NotificationPostDto;
+  topicTitle: string;
+  winner: AuthorDto;
+  /** 받는 사람이 우승자인지 */
+  won: boolean;
+  createdAt: string;
+  unread: boolean;
+}
+
+export type NotificationDto = LikeNotificationDto | CommentNotificationDto | BattleResultNotificationDto;
 
 export interface NotificationsDto {
   items: NotificationDto[];

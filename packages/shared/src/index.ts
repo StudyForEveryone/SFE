@@ -5,4 +5,5 @@ export * from './schemas/post.js';
 export * from './schemas/comment.js';
 export * from './schemas/trending.js';
 export * from './schemas/notification.js';
+export * from './schemas/battle.js';
 export * from './client.js';
