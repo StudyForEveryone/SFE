@@ -45,8 +45,8 @@ export function TrendingView({
   return (
     <>
       <section aria-labelledby="trending-videos">
-        <div className="sticky top-14 z-10 border-b border-line bg-paper/90 backdrop-blur">
-          <h2 id="trending-videos" className="px-4 pt-3 text-lg font-bold">
+        <div className="sticky top-14 z-10 border-b-2 border-ink bg-canvas/90 backdrop-blur">
+          <h2 id="trending-videos" className="px-4 pt-3 text-2xl font-black tracking-tight">
             지금 뜨는 영상
           </h2>
           <div role="tablist" aria-label="영상 종류" className="flex gap-2 px-4 py-2">
@@ -57,10 +57,10 @@ export function TrendingView({
                 role="tab"
                 aria-selected={source === t.source}
                 onClick={() => setSource(t.source)}
-                className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                className={`rounded-full border-2 px-4 py-1.5 text-sm font-extrabold transition ${
                   source === t.source
-                    ? 'border-ink bg-ink font-semibold text-paper'
-                    : 'border-line text-muted hover:text-ink'
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-ink bg-paper text-ink hover:bg-surface'
                 }`}
               >
                 {t.label}
@@ -102,8 +102,8 @@ export function TrendingView({
         </p>
       </section>
 
-      <section aria-labelledby="sfe-memes" className="border-t-8 border-surface">
-        <h2 id="sfe-memes" className="px-4 pt-4 pb-1 text-lg font-bold">
+      <section aria-labelledby="sfe-memes" className="border-t-2 border-ink">
+        <h2 id="sfe-memes" className="px-4 pt-5 pb-1 text-2xl font-black tracking-tight">
           SFE에서 뜨는 밈
         </h2>
         <p className="px-4 text-xs text-muted">최근 7일 동안 좋아요를 많이 받은 영상 글</p>

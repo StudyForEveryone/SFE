@@ -39,7 +39,7 @@ export function PostCard({
     router.push(`/posts/${post.id}`);
   };
   const guard = (fn: (p: PostDto) => void) => () => (authed ? fn(post) : onRequireLogin());
-  const body = <p className="mt-1 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{post.body}</p>;
+  const body = <p className="mt-1 whitespace-pre-wrap break-words text-[15px] leading-relaxed font-medium">{post.body}</p>;
 
   return (
     <article
@@ -51,7 +51,7 @@ export function PostCard({
       </Link>
       <div className="min-w-0 flex-1">
         <header className="flex flex-wrap items-center gap-x-1.5 text-sm">
-          <Link href={`/u/${post.author.handle}`} className="font-semibold hover:underline">
+          <Link href={`/u/${post.author.handle}`} className="font-extrabold hover:underline">
             {post.author.displayName}
           </Link>
           <RoleBadge role={post.author.role} />
@@ -72,19 +72,19 @@ export function PostCard({
         )}
         {post.youtubeUrl && <YoutubeEmbed url={post.youtubeUrl} />}
 
-        <footer className="mt-3 flex items-center gap-6 text-sm text-muted">
+        <footer className="mt-3 flex items-center gap-2 text-[13px] font-bold text-muted">
           <button
             type="button"
             aria-label={post.likedByMe ? '좋아요 취소' : '좋아요'}
             aria-pressed={post.likedByMe}
             onClick={guard(onToggleLike)}
-            className={`flex items-center gap-1.5 transition hover:text-accent ${post.likedByMe ? 'text-accent' : ''}`}
+            className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 transition ${post.likedByMe ? 'bg-pop-peach text-accent' : 'bg-surface hover:text-accent'}`}
           >
-            <HeartIcon filled={post.likedByMe} />
+            <HeartIcon filled={post.likedByMe} width={16} height={16} />
             <span>{post.likeCount}</span>
           </button>
-          <Link href={`/posts/${post.id}`} aria-label="댓글" className="flex items-center gap-1.5 transition hover:text-accent">
-            <ChatIcon />
+          <Link href={`/posts/${post.id}`} aria-label="댓글" className="flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 transition hover:bg-pop-mint hover:text-on-pop">
+            <ChatIcon width={16} height={16} />
             <span>{post.commentCount}</span>
           </Link>
           <button
@@ -92,9 +92,9 @@ export function PostCard({
             aria-label={post.bookmarkedByMe ? '저장 취소' : '저장'}
             aria-pressed={post.bookmarkedByMe}
             onClick={guard(onToggleBookmark)}
-            className={`flex items-center transition hover:text-accent ${post.bookmarkedByMe ? 'text-accent' : ''}`}
+            className={`flex items-center rounded-full px-2.5 py-1 transition ${post.bookmarkedByMe ? 'bg-pop-yellow text-on-pop' : 'bg-surface hover:text-ink'}`}
           >
-            <BookmarkIcon filled={post.bookmarkedByMe} />
+            <BookmarkIcon filled={post.bookmarkedByMe} width={16} height={16} />
           </button>
           {onDelete && (
             <button type="button" onClick={() => onDelete(post)} className="ml-auto text-xs hover:text-danger">

@@ -4,48 +4,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * SFE 팔레트: 따뜻한 무채색 + 강조색 하나(코랄).
- * 글자·버튼·로고는 ink/muted만, 코랄(accent)은 좋아요·저장·댓글·프로필에만 쓴다.
+ * SFE 팔레트 — 스티커 팝: 크림 바탕, 잉크 테두리·하드 그림자, 코랄 하나 + 스티커 포인트 3색.
+ * 코랄(accent)은 반응(좋아요·댓글·저장)과 프로필, 포인트 색은 칩·배지에만 조금씩.
  */
 @theme {
-  --color-canvas: #f3f3f1;
+  --color-canvas: #f4f1ea;
   --color-paper: #ffffff;
-  --color-surface: #f2f2f0;
-  --color-line: #e8e8e5;
-  --color-muted: #74746f;
-  --color-ink: #1a1a19;
-  --color-accent: #f2553d;
-  --color-danger: #d9412b;
+  --color-surface: #ece7dc;
+  --color-line: #e2dccf;
+  --color-muted: #6c675d;
+  --color-ink: #111111;
+  --color-accent: #ff5a36;
+  --color-danger: #d93a18;
   --color-on-accent: #ffffff;
 
-  /* 카드 그림자: 아주 옅게 떠 있는 느낌 */
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
-  --shadow-card-hover: 0 2px 6px rgb(0 0 0 / 0.05), 0 16px 40px rgb(0 0 0 / 0.09);
+  /* 스티커 포인트 색 (위 글자는 항상 진한 잉크) */
+  --color-pop-yellow: #ffd84d;
+  --color-pop-mint: #c8f0d8;
+  --color-pop-peach: #ffe1d9;
+  --color-on-pop: #111111;
 
-  /* 프로필 동그라미: 코랄 계열 + 따뜻한 회색 */
-  --color-avatar-1: #f2553d;
-  --color-avatar-2: #e0784f;
-  --color-avatar-3: #c9452f;
-  --color-avatar-4: #57524d;
-  --color-avatar-5: #8b7f76;
-  --color-avatar-6: #d96a55;
+  /* 한쪽으로 밀린 진한 그림자 */
+  --shadow-sticker: 4px 4px 0 var(--color-ink);
+  --shadow-sticker-hover: 6px 6px 0 var(--color-ink);
+  --shadow-sticker-press: 1px 1px 0 var(--color-ink);
+
+  /* 프로필 동그라미 */
+  --color-avatar-1: #ff5a36;
+  --color-avatar-2: #c98a00;
+  --color-avatar-3: #2f8f5b;
+  --color-avatar-4: #2d2a26;
+  --color-avatar-5: #c2417a;
+  --color-avatar-6: #b5532c;
 
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
 }
 
+/* 다크 모드: 반전 — 어두운 바탕 위 크림 글씨·테두리·그림자 */
 :root.dark {
-  --color-canvas: #0a0a0a;
-  --color-paper: #171717;
-  --color-surface: #1f1f1e;
-  --color-line: #2b2b2a;
-  --color-muted: #9b9b96;
-  --color-ink: #ececea;
-  --color-accent: #ff6a52;
-  --color-danger: #ff7a66;
-  /* 어두운 배경에선 그림자가 안 보이니 얇은 테두리 빛으로 띄운다 */
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06);
-  --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / 0.12), 0 16px 40px rgb(0 0 0 / 0.6);
+  --color-canvas: #12110f;
+  --color-paper: #1d1c19;
+  --color-surface: #2a2823;
+  --color-line: #34312b;
+  --color-muted: #a39d92;
+  --color-ink: #f4f1ea;
+  --color-accent: #ff6a4a;
+  --color-danger: #ff7a5c;
+  --color-pop-mint: #a8e6c2;
+  --color-pop-peach: #ffc9bb;
   color-scheme: dark;
 }
 

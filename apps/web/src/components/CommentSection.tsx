@@ -120,7 +120,7 @@ function CommentForm({ onSubmit }: { onSubmit: (body: string) => Promise<void> }
           onChange={(e) => setBody(e.target.value)}
           rows={2}
           placeholder="따뜻한 한마디나 질문을 남겨주세요"
-          className="w-full resize-none rounded-xl border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink"
+          className="w-full resize-none rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
         />
         <div className="flex justify-between text-xs">
           <span className="text-danger">{error}</span>
@@ -132,7 +132,7 @@ function CommentForm({ onSubmit }: { onSubmit: (body: string) => Promise<void> }
       <button
         type="submit"
         disabled={!valid || busy}
-        className="mb-5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper hover:opacity-85 disabled:opacity-40"
+        className="mb-5 rounded-full bg-ink px-4 py-2 text-sm font-extrabold text-paper hover:opacity-85 disabled:opacity-40"
       >
         등록
       </button>

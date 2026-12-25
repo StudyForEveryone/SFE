@@ -43,7 +43,7 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           onChange={(e) => setBody(e.target.value)}
           placeholder="지금 무슨 생각을 하고 있나요?"
           rows={7}
-          className="w-full resize-none rounded-2xl border border-line bg-paper p-4 text-[15px] leading-relaxed outline-none focus:border-ink"
+          className="w-full resize-none rounded-2xl border-2 border-ink bg-paper p-4 text-[15px] leading-relaxed outline-none focus:shadow-sticker"
         />
         <p className={`mt-1 text-right text-xs ${length > POST_MAX ? 'font-semibold text-danger' : 'text-muted'}`}>
           {length} / {POST_MAX}
@@ -61,7 +61,7 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           value={youtubeUrl}
           onChange={(e) => setYoutubeUrl(e.target.value)}
           placeholder="https://youtu.be/..."
-          className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-sm outline-none focus:border-ink"
+          className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-2.5 text-sm outline-none focus:shadow-sticker"
         />
       </div>
 
@@ -70,7 +70,7 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
       <button
         type="submit"
         disabled={!canSubmit}
-        className="w-full rounded-xl bg-ink py-3 text-sm font-semibold text-paper hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded-full bg-ink py-3 text-sm font-extrabold text-paper hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {busy ? '올리는 중…' : '올리기'}
       </button>
