@@ -42,4 +42,11 @@ describe('TrendingView', () => {
       'https://www.youtube.com/t/terms',
     );
   });
+
+  it('pins the tabs to the very top on wide screens, where there is no header', () => {
+    renderView();
+    const bar = screen.getByRole('tablist', { name: '영상 종류' }).parentElement!;
+    expect(bar.className).toMatch(/\btop-14\b/);
+    expect(bar.className).toMatch(/\bmd:top-0\b/);
+  });
 });

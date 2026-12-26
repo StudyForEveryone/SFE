@@ -45,7 +45,8 @@ export function TrendingView({
   return (
     <>
       <section aria-labelledby="trending-videos">
-        <div className="sticky top-14 z-10 border-b-2 border-ink bg-canvas/90 backdrop-blur">
+        {/* 넓은 화면에는 상단 헤더가 없어서 맨 위에 붙인다. */}
+        <div className="sticky top-14 z-10 md:top-0 border-b-2 border-ink bg-canvas/90 backdrop-blur">
           <h2 id="trending-videos" className="px-4 pt-3 text-2xl font-black tracking-tight">
             지금 뜨는 영상
           </h2>

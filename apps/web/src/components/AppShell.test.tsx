@@ -1,9 +1,11 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AppShell } from './AppShell';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ me: null, ready: true }) }));
+vi.mock('./SideNav', () => ({ SideNav: () => <nav aria-label="주요 메뉴" /> }));
+vi.mock('./RightRail', () => ({ RightRail: () => <aside aria-label="이번 주 배틀과 트렌드" /> }));
 
 describe('AppShell footer', () => {
   it('links to the terms and the privacy policy on every page', () => {
@@ -14,11 +16,12 @@ describe('AppShell footer', () => {
   });
 });
 
-describe('AppShell header nav', () => {
-  it('links 홈 and 트렌드 from the header (the bottom menu is hidden on wide screens)', () => {
+describe('AppShell layout', () => {
+  it('has the side menu and side panel for wide screens next to the mobile header and tabs', () => {
     render(<AppShell>content</AppShell>);
-    const nav = screen.getByRole('navigation', { name: '주요 메뉴' });
-    expect(within(nav).getByRole('link', { name: '트렌드' })).toHaveAttribute('href', '/trending');
-    expect(within(nav).getByRole('link', { name: '홈' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('navigation', { name: '주요 메뉴' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: '하단 메뉴' })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: '이번 주 배틀과 트렌드' })).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveTextContent('content');
   });
 });
