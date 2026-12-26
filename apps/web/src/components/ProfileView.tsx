@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import type { ProfileDto } from '@sfe/shared';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
@@ -50,6 +51,11 @@ export function ProfileView({ profile }: { profile: ProfileDto }) {
             >
               로그아웃
             </button>
+            {me?.role === 'ADMIN' && (
+              <Link href="/admin" className="ml-auto rounded-full bg-surface px-4 py-1.5 text-sm font-semibold hover:bg-line md:hidden">
+                운영 페이지
+              </Link>
+            )}
           </div>
         )}
         {isMe && editing && me && <EditProfileForm initial={me} onDone={() => setEditing(false)} />}

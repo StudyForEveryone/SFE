@@ -69,3 +69,10 @@ export const SwordsIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M14.5 17.5 3.5 6.5V3.5h3l11 11M13 19l6-6M16 16l4 4M19 21l2-2M9.5 14.5 3.5 20.5M6.5 16.5l-2-2M14 9l6.5-6.5h-3L11 9" />
   </svg>
 );
+
+export const ShieldIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p} aria-hidden>
+    <path d="M12 3.5 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3.5z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
