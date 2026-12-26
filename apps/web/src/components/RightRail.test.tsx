@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RightRail } from './RightRail';
 
@@ -64,11 +64,14 @@ describe('RightRail', () => {
     expect(api.getTrendingVideos).toHaveBeenCalledWith('MEME');
   });
 
-  it('hides the trending box when there is nothing, and survives API errors', async () => {
+  it('does not claim there is no battle while loading or when the request fails', async () => {
     api.getCurrentBattle.mockRejectedValue(new Error('down'));
     api.getTrendingVideos.mockRejectedValue(new Error('down'));
     renderRail();
-    expect(await screen.findByRole('link', { name: /다음 배틀 준비 중/ })).toBeInTheDocument();
+    expect(screen.queryByText(/다음 배틀 준비 중/)).not.toBeInTheDocument(); // 불러오는 중
+    await waitFor(() => expect(api.getCurrentBattle).toHaveBeenCalled());
+    expect(await screen.findByRole('link', { name: /밈 배틀/ })).toHaveAttribute('href', '/battle');
+    expect(screen.queryByText(/다음 배틀 준비 중/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /지금 뜨는 밈/ })).not.toBeInTheDocument();
   });
 });

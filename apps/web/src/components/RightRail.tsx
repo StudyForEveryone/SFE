@@ -43,6 +43,13 @@ export function RightRail() {
           )}
           <span className="mt-3 block text-xs font-extrabold">참가하기 · {topic.entryCount}개 →</span>
         </Link>
+      ) : !battle.isSuccess ? (
+        // 불러오는 중이거나 실패: 배틀이 있다/없다 단정하지 않는다.
+        <Link href="/battle" className={`${panel} bg-pop-yellow text-on-pop`}>
+          <span className="text-[10px] font-black tracking-[0.2em]">BATTLE</span>
+          <span className="mt-1 block text-lg leading-tight font-black">밈 배틀 ⚔️</span>
+          <span className="mt-2 block text-xs font-extrabold">보러 가기 →</span>
+        </Link>
       ) : (
         <Link href="/battle" className={`${panel} bg-pop-yellow text-on-pop`}>
           <span className="text-[10px] font-black tracking-[0.2em]">BATTLE</span>
