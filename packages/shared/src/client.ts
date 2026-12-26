@@ -11,6 +11,7 @@ import type {
 import type { Page } from './schemas/common.js';
 import type { NotificationsDto, UnreadCountDto } from './schemas/notification.js';
 import type { CreatePostInput, FeedQuery, PostDto } from './schemas/post.js';
+import type { AdminStatsDto, AdminUserDto, AdminUserSort } from './schemas/admin.js';
 import type { TrendingSource, TrendingVideosDto } from './schemas/trending.js';
 import type { Me, ProfileDto, UpdateMeInput } from './schemas/user.js';
 
@@ -77,6 +78,9 @@ export function createApiClient(opts: ApiClientOptions) {
     logout: (refreshToken: string) => request<void>('POST', '/auth/logout', { refreshToken }),
     getMe: () => request<Me>('GET', '/me'),
     updateMe: (input: UpdateMeInput) => request<Me>('PATCH', '/me', input),
+    getAdminStats: () => request<AdminStatsDto>('GET', '/admin/stats'),
+    getAdminUsers: (q: { sort?: AdminUserSort; q?: string; cursor?: string } = {}) =>
+      request<Page<AdminUserDto>>('GET', `/admin/users${qs({ sort: q.sort, q: q.q, cursor: q.cursor })}`),
     getFeed: (q: FeedQuery) =>
       request<Page<PostDto>>('GET', `/posts${qs({ cursor: q.cursor, limit: q.limit as number | undefined })}`),
     createPost: (input: CreatePostInput) => request<PostDto>('POST', '/posts', input),
