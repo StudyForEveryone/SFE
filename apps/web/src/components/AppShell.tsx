@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useAuth } from '@/lib/auth';
+import { useBareScreen } from '@/lib/entry';
 import { Avatar } from './Avatar';
 import { BottomNav } from './BottomNav';
 import { NotificationBell } from './NotificationBell';
@@ -17,6 +18,8 @@ import { ThemeToggle } from './ThemeToggle';
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { me, ready } = useAuth();
+  // 로그인 화면은 메뉴 없이 화면 전체를 쓴다.
+  if (useBareScreen()) return <main>{children}</main>;
   return (
     // 왼쪽 메뉴는 화면 왼쪽 끝, 오른쪽 패널은 오른쪽 끝. 피드는 그 사이 가운데에 두고 남는 폭을 양옆에 고르게 나눈다.
     <div className="flex min-h-dvh">
