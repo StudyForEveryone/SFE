@@ -16,7 +16,7 @@ export function BottomNav() {
     { href: me ? `/u/${me.handle}` : '/login', label: me ? '프로필' : '로그인', Icon: UserIcon },
   ];
   return (
-    <nav aria-label="하단 메뉴" className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-ink bg-canvas/95 backdrop-blur md:hidden">
+    <nav aria-label="하단 메뉴" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-canvas/85 backdrop-blur-xl md:hidden">
       <ul className="mx-auto flex h-14 max-w-[600px]">
         {items.map(({ href, label, Icon }) => {
           const active = href === '/' ? pathname === '/' : pathname.startsWith(href);

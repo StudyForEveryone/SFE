@@ -2,6 +2,7 @@
 
 import { CreatePostInput, POST_MAX } from '@sfe/shared';
 import { useState, type FormEvent } from 'react';
+import { field } from '@/lib/card';
 
 export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => Promise<void> | void }) {
   const [body, setBody] = useState('');
@@ -43,7 +44,7 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           onChange={(e) => setBody(e.target.value)}
           placeholder="지금 무슨 생각을 하고 있나요?"
           rows={7}
-          className="w-full resize-none rounded-2xl border-2 border-ink bg-paper p-4 text-[15px] leading-relaxed outline-none focus:shadow-sticker"
+          className={`w-full resize-none p-4 text-[15px] leading-relaxed ${field}`}
         />
         <p className={`mt-1 text-right text-xs ${length > POST_MAX ? 'font-semibold text-danger' : 'text-muted'}`}>
           {length} / {POST_MAX}
@@ -61,7 +62,7 @@ export function Composer({ onSubmit }: { onSubmit: (input: CreatePostInput) => P
           value={youtubeUrl}
           onChange={(e) => setYoutubeUrl(e.target.value)}
           placeholder="https://youtu.be/..."
-          className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-2.5 text-sm outline-none focus:shadow-sticker"
+          className={`w-full px-4 py-2.5 text-sm ${field}`}
         />
       </div>
 

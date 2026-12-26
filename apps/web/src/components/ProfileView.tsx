@@ -10,6 +10,7 @@ import { Avatar } from './Avatar';
 import { Crown } from './Crown';
 import { Feed } from './Feed';
 import { RoleBadge } from './RoleBadge';
+import { field } from '@/lib/card';
 
 export function ProfileView({ profile }: { profile: ProfileDto }) {
   const { me, ready, logout } = useAuth();
@@ -87,7 +88,7 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         value={displayName}
         maxLength={30}
         onChange={(e) => setDisplayName(e.target.value)}
-        className="w-full rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
+        className={`w-full px-3 py-2 text-sm ${field}`}
       />
       <textarea
         aria-label="소개"
@@ -96,7 +97,7 @@ function EditProfileForm({ initial, onDone }: { initial: { displayName: string; 
         rows={3}
         onChange={(e) => setBio(e.target.value)}
         placeholder="나를 한 줄로 소개해 주세요"
-        className="w-full resize-none rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
+        className={`w-full resize-none px-3 py-2 text-sm ${field}`}
       />
       {error && <p className="text-sm text-danger">{error}</p>}
       <div className="flex gap-2">

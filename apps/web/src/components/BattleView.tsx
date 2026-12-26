@@ -7,11 +7,12 @@ import { useState } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { battleKeys, battlePostKeys } from '@/lib/battle';
+import { battleSurface } from '@/lib/card';
 import { BattleAdmin } from './BattleAdmin';
 import { Countdown } from './Countdown';
 import { Feed } from './Feed';
 
-const topicCard = 'rounded-[20px] border-2 border-ink bg-pop-yellow p-4 text-on-pop shadow-sticker';
+const topicCard = `rounded-[24px] p-5 shadow-card ${battleSurface}`;
 
 export function BattleView({ initial }: { initial?: CurrentBattleDto }) {
   const { me, ready } = useAuth();
@@ -41,7 +42,7 @@ export function BattleView({ initial }: { initial?: CurrentBattleDto }) {
           <section className={topicCard} aria-labelledby="battle-title">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-black tracking-[0.2em]">WEEK {data.topic.week} BATTLE</span>
-              <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-black text-pop-yellow tabular-nums">
+              <span className="rounded-full bg-paper/70 px-2.5 py-0.5 text-[11px] font-bold text-on-pop tabular-nums">
                 <Countdown endsAt={data.topic.endsAt} />
               </span>
             </div>
@@ -106,7 +107,7 @@ function EntryBox({ topicId, myEntryCount, loggedIn }: { topicId: string; myEntr
   }
   if (left <= 0) {
     return (
-      <p className="mt-4 rounded-[16px] border-2 border-dashed border-ink p-3 text-center text-sm font-bold">
+      <p className="mt-4 rounded-2xl bg-surface p-3 text-center text-sm font-semibold text-muted">
         이번 배틀 드립 {BATTLE_ENTRIES_PER_USER}개를 모두 올렸어요
       </p>
     );
@@ -135,7 +136,7 @@ function EntryBox({ topicId, myEntryCount, loggedIn }: { topicId: string; myEntr
 
   return (
     <form onSubmit={submit} className="mt-4">
-      <div className="flex items-center gap-2 rounded-[16px] border-2 border-ink bg-paper p-1.5 pl-3 focus-within:shadow-sticker">
+      <div className="flex items-center gap-2 rounded-2xl border border-line bg-paper p-1.5 pl-3 shadow-card transition focus-within:border-accent/50 focus-within:ring-4 focus-within:ring-accent/10">
         <input
           aria-label="드립 쓰기"
           value={body}

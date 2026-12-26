@@ -23,7 +23,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SideNav />
       <div className="flex min-w-0 flex-1 justify-center md:px-6 xl:px-10">
         <div className="flex min-h-dvh w-full max-w-[600px] min-w-0 flex-col 2xl:max-w-[680px]">
-          <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b-2 border-ink bg-canvas/90 px-4 backdrop-blur md:hidden">
+          <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-canvas/80 px-4 backdrop-blur-xl md:hidden">
             <Link
               href="/"
               aria-label="SFE 홈"
@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               ) : (
                 <Link
                   href="/login"
-                  className="rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-extrabold hover:bg-surface"
+                  className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold text-paper hover:opacity-85"
                 >
                   로그인
                 </Link>

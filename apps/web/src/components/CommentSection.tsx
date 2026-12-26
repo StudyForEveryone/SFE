@@ -12,6 +12,7 @@ import { usePostActions } from '@/lib/use-post-actions';
 import { Avatar } from './Avatar';
 import { Crown } from './Crown';
 import { RoleBadge } from './RoleBadge';
+import { field } from '@/lib/card';
 
 export function CommentSection({ postId }: { postId: string }) {
   const qc = useQueryClient();
@@ -122,7 +123,7 @@ function CommentForm({ onSubmit }: { onSubmit: (body: string) => Promise<void> }
           onChange={(e) => setBody(e.target.value)}
           rows={2}
           placeholder="따뜻한 한마디나 질문을 남겨주세요"
-          className="w-full resize-none rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker"
+          className={`w-full resize-none px-3 py-2 text-sm ${field}`}
         />
         <div className="flex justify-between text-xs">
           <span className="text-danger">{error}</span>
