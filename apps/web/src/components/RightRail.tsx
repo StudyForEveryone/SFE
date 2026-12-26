@@ -19,7 +19,7 @@ export function RightRail() {
   const memes = (trending.data?.items ?? []).slice(0, 5);
 
   return (
-    <aside aria-label="이번 주 배틀과 트렌드" className="sticky top-0 hidden h-dvh w-[300px] shrink-0 flex-col gap-4 overflow-y-auto py-4 pr-4 pl-6 lg:flex">
+    <aside aria-label="이번 주 배틀과 트렌드" className="sticky top-0 hidden h-dvh w-[300px] shrink-0 flex-col gap-5 overflow-y-auto border-l-2 border-ink px-5 py-6 lg:flex 2xl:w-[360px] 2xl:px-7">
       {topic ? (
         <Link href="/battle" className={`${panel} bg-pop-yellow text-on-pop`}>
           <span className="flex items-center justify-between text-[10px] font-black tracking-[0.2em]">

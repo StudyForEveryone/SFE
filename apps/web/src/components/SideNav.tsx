@@ -48,7 +48,7 @@ export function SideNav() {
   };
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col border-r-2 border-ink px-2 py-4 md:flex xl:w-[244px] xl:px-3">
+    <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col border-r-2 border-ink px-2 py-6 md:flex xl:w-[248px] xl:px-4 2xl:w-[288px] 2xl:px-6">
       <nav aria-label="주요 메뉴" className="flex flex-col gap-1">
         <Link
           href="/"
