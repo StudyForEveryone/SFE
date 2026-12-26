@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SideNav } from './SideNav';
 
 const nav = vi.hoisted(() => ({ path: '/' }));
-const auth = vi.hoisted(() => ({ me: null as null | { id: string; handle: string; displayName: string } }));
+const auth = vi.hoisted(() => ({ me: null as null | { id: string; handle: string; displayName: string; role?: 'USER' | 'ADMIN' } }));
 const api = vi.hoisted(() => ({ getUnreadNotificationCount: vi.fn() }));
 vi.mock('next/navigation', () => ({ usePathname: () => nav.path }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ me: auth.me, ready: true }) }));
@@ -66,5 +66,15 @@ describe('SideNav', () => {
   it('keeps the theme switch at the bottom', () => {
     renderNav();
     expect(screen.getByRole('button', { name: '테마' })).toBeInTheDocument();
+  });
+
+  it('shows 운영 only to admins', () => {
+    auth.me = { id: 'a1', handle: 'gilbo', displayName: '길보', role: 'ADMIN' };
+    const { unmount } = renderNav();
+    expect(within(menu()).getByRole('link', { name: '운영' })).toHaveAttribute('href', '/admin');
+    unmount();
+    auth.me = { id: 'u1', handle: 'mango', displayName: '망고', role: 'USER' };
+    renderNav();
+    expect(within(menu()).queryByRole('link', { name: '운영' })).not.toBeInTheDocument();
   });
 });

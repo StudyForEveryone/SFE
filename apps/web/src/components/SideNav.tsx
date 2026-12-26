@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { unreadBadge, unreadLabel, useUnreadCount } from '@/lib/use-unread-count';
 import { Avatar } from './Avatar';
 import { BrandIcon } from './BrandIcon';
-import { BellIcon, BookmarkIcon, HomeIcon, PenIcon, SwordsIcon, TrendIcon, UserIcon } from './icons';
+import { BellIcon, BookmarkIcon, HomeIcon, PenIcon, ShieldIcon, SwordsIcon, TrendIcon, UserIcon } from './icons';
 import { ThemeToggle } from './ThemeToggle';
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -67,6 +67,7 @@ export function SideNav() {
         {me && item('/notifications', '알림', BellIcon, { name: unreadLabel(unread), badge: unread })}
         {me && item('/me/bookmarks', '저장', BookmarkIcon)}
         {me ? item(`/u/${me.handle}`, '프로필', UserIcon, { avatar: true }) : item('/login', '로그인', UserIcon)}
+        {me?.role === 'ADMIN' && item('/admin', '운영', ShieldIcon)}
         <Link
           href="/write"
           aria-label="글쓰기"
