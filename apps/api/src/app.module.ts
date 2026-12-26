@@ -4,6 +4,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { IpThrottlerGuard } from './common/throttle';
 import { config } from './config';
 import { HealthController } from './health.controller';
+import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BattlesModule } from './battles/battles.module';
 import { CommentsModule } from './comments/comments.module';
@@ -28,6 +29,7 @@ import { UsersModule } from './users/users.module';
     TrendingModule,
     NotificationsModule,
     BattlesModule,
+    AdminModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: IpThrottlerGuard }],
