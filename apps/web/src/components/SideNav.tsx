@@ -31,7 +31,7 @@ export function SideNav() {
         title={label}
         aria-current={active ? 'page' : undefined}
         className={`group flex items-center gap-4 rounded-full p-3 text-[15px] transition xl:px-4 ${
-          active ? 'bg-ink font-black text-paper' : 'font-bold text-ink hover:bg-surface'
+          active ? 'bg-paper font-bold text-ink shadow-card' : 'font-semibold text-muted hover:bg-paper/60 hover:text-ink'
         }`}
       >
         <span className="relative flex h-6 w-6 shrink-0 items-center justify-center">
@@ -48,7 +48,7 @@ export function SideNav() {
   };
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col border-r-2 border-ink px-2 py-6 md:flex xl:w-[248px] xl:px-4 2xl:w-[288px] 2xl:px-6">
+    <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col px-2 py-6 md:flex xl:w-[248px] xl:px-4 2xl:w-[288px] 2xl:px-6">
       <nav aria-label="주요 메뉴" className="flex flex-col gap-1">
         <Link
           href="/"
@@ -69,7 +69,7 @@ export function SideNav() {
           href="/write"
           aria-label="글쓰기"
           title="글쓰기"
-          className="mt-3 flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-accent p-3 text-[15px] font-black text-on-accent shadow-sticker transition hover:shadow-sticker-hover active:shadow-sticker-press"
+          className="mt-4 flex items-center justify-center gap-2 rounded-full bg-linear-135 from-accent to-accent-2 p-3 text-[15px] font-bold text-on-accent shadow-card transition hover:shadow-card-hover motion-safe:active:scale-[0.98]"
         >
           <PenIcon width={20} height={20} />
           <span className="hidden xl:inline">글쓰기</span>

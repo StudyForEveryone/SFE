@@ -10,7 +10,7 @@ function colorFor(handle: string) {
 export function Avatar({ handle, name, size = 40 }: { handle: string; name: string; size?: number }) {
   return (
     <span
-      className={`${colorFor(handle)} inline-flex shrink-0 items-center justify-center rounded-full border-2 border-ink font-black text-on-accent`}
+      className={`${colorFor(handle)} inline-flex shrink-0 items-center justify-center rounded-full font-bold text-on-accent`}
       style={{ width: size, height: size, fontSize: size * 0.42 }}
       aria-hidden
     >

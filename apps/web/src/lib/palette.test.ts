@@ -23,4 +23,15 @@ describe('palette', () => {
     );
     expect(offenders).toEqual([]);
   });
+
+  it('keeps the soft bento look: no ink outlines, hard offset shadows or tilted stickers', () => {
+    const STICKER = /\b(?:border-ink|shadow-sticker[\w-]*|-?rotate-\d+|border-2)\b|shadow-\[\d+px_\d+px_0/;
+    const offenders = files(SRC).flatMap((f) =>
+      readFileSync(f, 'utf8')
+        .split('\n')
+        .map((line, i) => (STICKER.test(line) ? `${f.slice(SRC.length + 1)}:${i + 1}` : null))
+        .filter(Boolean),
+    );
+    expect(offenders).toEqual([]);
+  });
 });

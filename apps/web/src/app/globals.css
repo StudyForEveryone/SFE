@@ -4,55 +4,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * SFE 팔레트 — 스티커 팝: 크림 바탕, 잉크 테두리·하드 그림자, 코랄 하나 + 스티커 포인트 3색.
- * 코랄(accent)은 반응(좋아요·댓글·저장)과 프로필, 포인트 색은 칩·배지에만 조금씩.
+ * SFE 팔레트 — 소프트 벤토: 연회색 바탕 위에 테두리 없는 둥근 흰 카드, 아주 옅은 그림자.
+ * 강한 색은 코랄(accent) 하나 — 좋아요·알림·글쓰기. 배틀은 피치→버터 그라데이션으로 은은하게.
  */
 @theme {
-  --color-canvas: #f4f1ea;
+  --color-canvas: #eef0f3;
   --color-paper: #ffffff;
-  --color-surface: #ece7dc;
-  --color-line: #e2dccf;
-  --color-muted: #6c675d;
-  --color-ink: #111111;
+  --color-surface: #f2f3f5;
+  --color-line: #e3e6ea;
+  --color-muted: #868b94;
+  --color-ink: #14161a;
   --color-accent: #ff5a36;
+  --color-accent-2: #ff9a3d; /* 글쓰기 버튼 그라데이션 끝 */
   --color-danger: #d93a18;
   --color-on-accent: #ffffff;
 
-  /* 스티커 포인트 색 (위 글자는 항상 진한 잉크) */
-  --color-pop-yellow: #ffd84d;
-  --color-pop-mint: #c8f0d8;
-  --color-pop-peach: #ffe1d9;
-  --color-on-pop: #111111;
+  /* 부드러운 포인트 색 (배틀·칩·배지). 위 글자는 on-pop */
+  --color-pop-yellow: #fff1b8;
+  --color-pop-peach: #ffe3d6;
+  --color-pop-mint: #dff5e8;
+  --color-on-pop: #3d2a14;
 
-  /* 한쪽으로 밀린 진한 그림자 */
-  --shadow-sticker: 4px 4px 0 var(--color-ink);
-  --shadow-sticker-hover: 6px 6px 0 var(--color-ink);
-  --shadow-sticker-press: 1px 1px 0 var(--color-ink);
+  /* 떠 있는 카드: 아주 옅은 두 겹 그림자 */
+  --shadow-card: 0 1px 2px rgb(20 22 26 / 0.04), 0 4px 16px rgb(20 22 26 / 0.05);
+  --shadow-card-hover: 0 2px 4px rgb(20 22 26 / 0.04), 0 12px 32px rgb(20 22 26 / 0.09);
 
   /* 프로필 동그라미 */
-  --color-avatar-1: #ff5a36;
-  --color-avatar-2: #c98a00;
-  --color-avatar-3: #2f8f5b;
-  --color-avatar-4: #2d2a26;
-  --color-avatar-5: #c2417a;
-  --color-avatar-6: #b5532c;
+  --color-avatar-1: #ff7a59;
+  --color-avatar-2: #e0a32e;
+  --color-avatar-3: #4f9d74;
+  --color-avatar-4: #5b6472;
+  --color-avatar-5: #d1588f;
+  --color-avatar-6: #c9703f;
 
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
 }
 
-/* 다크 모드: 반전 — 어두운 바탕 위 크림 글씨·테두리·그림자 */
+/* 다크 모드: 깊은 차콜 바탕 위 살짝 밝은 카드. 그림자 대신 미세한 밝기 차이로 띄운다. */
 :root.dark {
-  --color-canvas: #12110f;
-  --color-paper: #1d1c19;
-  --color-surface: #2a2823;
-  --color-line: #34312b;
-  --color-muted: #a39d92;
-  --color-ink: #f4f1ea;
+  --color-canvas: #0f1012;
+  --color-paper: #1a1b1e;
+  --color-surface: #24262a;
+  --color-line: #2c2e33;
+  --color-muted: #8e929b;
+  --color-ink: #f2f3f5;
   --color-accent: #ff6a4a;
+  --color-accent-2: #ff9a52;
   --color-danger: #ff7a5c;
-  --color-pop-mint: #a8e6c2;
-  --color-pop-peach: #ffc9bb;
+  --color-pop-yellow: #3a3219;
+  --color-pop-peach: #3d2720;
+  --color-pop-mint: #1d3328;
+  --color-on-pop: #fbe9c8;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-card-hover: 0 8px 24px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
 

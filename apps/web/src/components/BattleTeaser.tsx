@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { api } from '@/lib/api';
 import { deadlineLabel } from '@/lib/battle';
+import { battleSurface } from '@/lib/card';
 import { useNow } from '@/lib/use-now';
 
-const sticker =
-  'flex min-h-[112px] rotate-1 flex-col rounded-[20px] border-2 border-ink bg-pop-yellow p-3.5 text-on-pop shadow-sticker transition-[translate,rotate,box-shadow] duration-150 ease-out hover:shadow-sticker-hover motion-safe:hover:-translate-y-0.5 motion-safe:hover:rotate-0';
+const sticker = `flex min-h-[112px] flex-col rounded-[24px] p-4 shadow-card transition-[translate,box-shadow] duration-200 ease-out hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 ${battleSurface}`;
 
 /** 홈 맨 위 오른쪽: 이번 주 밈 배틀 입구. */
 export function BattleTeaser({ initial }: { initial?: CurrentBattleDto }) {

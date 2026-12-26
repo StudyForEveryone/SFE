@@ -4,11 +4,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api } from '@/lib/api';
 import { battleKeys } from '@/lib/battle';
-import { card } from '@/lib/card';
+import { card, field } from '@/lib/card';
 import { useNow } from '@/lib/use-now';
 
 const dateFmt = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' });
-const input = 'w-full rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm outline-none focus:shadow-sticker';
+const input = `w-full px-3 py-2 text-sm ${field}`;
 
 /** 운영진 전용: 진행 중·예정 주제 보기, 새 주제 등록, 시작 전 주제 삭제. */
 export function BattleAdmin() {

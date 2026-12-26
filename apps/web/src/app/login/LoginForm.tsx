@@ -7,6 +7,7 @@ import { useState, type FormEvent } from 'react';
 import { GoogleButton } from '@/components/GoogleButton';
 import { useAuth } from '@/lib/auth';
 import { safeNext } from '@/lib/safe-next';
+import { field } from '@/lib/card';
 
 export function LoginForm({
   googleClientId,
@@ -88,7 +89,7 @@ export function LoginForm({
               onChange={(e) => setHandle(e.target.value)}
               placeholder="예: goh3_kim"
               autoComplete="username"
-              className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-3 text-[15px] outline-none focus:shadow-sticker"
+              className={`w-full px-4 py-3 text-[15px] ${field}`}
             />
             <button
               type="submit"

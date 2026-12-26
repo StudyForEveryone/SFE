@@ -46,7 +46,7 @@ export function TrendingView({
     <>
       <section aria-labelledby="trending-videos">
         {/* 넓은 화면에는 상단 헤더가 없어서 맨 위에 붙인다. */}
-        <div className="sticky top-14 z-10 md:top-0 border-b-2 border-ink bg-canvas/90 backdrop-blur">
+        <div className="sticky top-14 z-10 md:top-0 border-b border-line bg-canvas/80 backdrop-blur-xl">
           <h2 id="trending-videos" className="px-4 pt-3 text-2xl font-black tracking-tight">
             지금 뜨는 영상
           </h2>
@@ -58,10 +58,10 @@ export function TrendingView({
                 role="tab"
                 aria-selected={source === t.source}
                 onClick={() => setSource(t.source)}
-                className={`rounded-full border-2 px-4 py-1.5 text-sm font-extrabold transition ${
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
                   source === t.source
-                    ? 'border-ink bg-ink text-paper'
-                    : 'border-ink bg-paper text-ink hover:bg-surface'
+                    ? 'bg-ink text-paper'
+                    : 'bg-paper text-muted shadow-card hover:text-ink'
                 }`}
               >
                 {t.label}
@@ -103,7 +103,7 @@ export function TrendingView({
         </p>
       </section>
 
-      <section aria-labelledby="sfe-memes" className="border-t-2 border-ink">
+      <section aria-labelledby="sfe-memes" className="border-t border-line">
         <h2 id="sfe-memes" className="px-4 pt-5 pb-1 text-2xl font-black tracking-tight">
           SFE에서 뜨는 밈
         </h2>

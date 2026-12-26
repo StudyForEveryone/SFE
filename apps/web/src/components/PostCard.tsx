@@ -76,7 +76,7 @@ export function PostCard({
           {post.inBattle && (
             <Link
               href="/battle"
-              className="ml-auto rounded-full border border-ink bg-pop-yellow px-2 py-0.5 text-[11px] font-extrabold text-on-pop"
+              className="ml-auto rounded-full bg-pop-yellow px-2 py-0.5 text-[11px] font-bold text-on-pop"
             >
               #밈배틀
             </Link>
