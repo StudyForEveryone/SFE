@@ -6,6 +6,7 @@ import type { ComponentType, SVGProps } from 'react';
 import { useAuth } from '@/lib/auth';
 import { unreadBadge, unreadLabel, useUnreadCount } from '@/lib/use-unread-count';
 import { Avatar } from './Avatar';
+import { BrandIcon } from './BrandIcon';
 import { BellIcon, BookmarkIcon, HomeIcon, PenIcon, SwordsIcon, TrendIcon, UserIcon } from './icons';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -55,9 +56,10 @@ export function SideNav() {
           aria-label="SFE 홈"
           className="mb-3 px-3 text-[26px] leading-none font-black tracking-[-0.06em] text-ink xl:px-4 xl:text-[28px]"
         >
-          <span className="xl:hidden">s</span>
-          <span className="hidden xl:inline">sfe</span>
-          <span className="text-accent">*</span>
+          <BrandIcon size={40} label={null} className="xl:hidden" />
+          <span className="hidden xl:inline">
+            sfe<span className="text-accent">*</span>
+          </span>
         </Link>
         {item('/', '홈', HomeIcon)}
         {item('/trending', '트렌드', TrendIcon)}

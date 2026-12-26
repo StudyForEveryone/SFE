@@ -46,10 +46,7 @@ export function LoginForm({
   }
 
   return (
-    <div className="px-6 py-12">
-      <h1 className="text-2xl font-extrabold">SFE 시작하기</h1>
-      <p className="mt-2 text-sm text-muted">글 읽기는 로그인 없이 가능해요. 글쓰기·좋아요·저장은 로그인이 필요해요.</p>
-
+    <div>
       <div className="mt-8 space-y-3">
         {googleClientId ? (
           <>
