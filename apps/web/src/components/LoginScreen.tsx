@@ -20,7 +20,6 @@ export function LoginScreen() {
           <br />
           지금 이 순간.
         </p>
-        <p className="mt-5 text-lg font-medium opacity-90">일상 한 줄 · 주간 밈 배틀 · 오늘의 트렌드</p>
         {/* 장식: 흐릿한 큰 별표 */}
         <BrandIcon size={420} tone="glass" label={null} className="pointer-events-none absolute -right-24 -bottom-28 opacity-40" />
       </section>
@@ -34,7 +33,7 @@ export function LoginScreen() {
             </span>
           </div>
           <h1 className="mt-8 text-2xl font-extrabold tracking-tight">시작하기</h1>
-          <p className="mt-1.5 text-sm text-muted md:hidden">가볍게, 지금 이 순간. 일상 한 줄 · 밈 배틀 · 트렌드</p>
+          <p className="mt-1.5 text-sm text-muted md:hidden">가볍게, 지금 이 순간.</p>
           <p className="mt-1.5 hidden text-sm text-muted md:block">구글 계정으로 3초 만에 들어와요.</p>
           <Suspense>
             <LoginForm googleClientId={GOOGLE_CLIENT_ID} devLoginEnabled={DEV_LOGIN_ENABLED} />
